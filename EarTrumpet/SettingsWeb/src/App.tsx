@@ -610,7 +610,7 @@ function pageSearchText(payload: SettingsPayload, page: SettingsPageDescriptor) 
 // real content is imperceptible.
 function LoadingSkeleton({ styles }: { styles: ReturnType<typeof useStyles> }) {
   return (
-    <div className={styles.skeletonShell} aria-busy="true" aria-label="Loading settings">
+    <div className={styles.skeletonShell} aria-busy="true" aria-label="正在加载设置">
       <div className={styles.skeletonSidebar}>
         <div className={styles.skeletonBlock} style={{ height: 28, width: "70%", borderRadius: 14 }} />
         {Array.from({ length: 7 }).map((_, index) => <div key={index} className={styles.skeletonBlock} style={{ height: 38, borderRadius: 14 }}><div className={styles.skeletonShimmer} /></div>)}
@@ -813,7 +813,7 @@ export function App() {
           </motion.main>
         </div>
         <div className={mergeClasses(styles.drawerBackdrop, mobileDrawerOpen && styles.drawerBackdropOpen)} onClick={() => setMobileDrawerOpen(false)} aria-hidden="true" />
-        <aside className={mergeClasses(styles.mobileDrawer, "sidebar-polished", mobileDrawerOpen && styles.mobileDrawerOpen)} aria-hidden={!mobileDrawerOpen} aria-label="Settings navigation">
+        <aside className={mergeClasses(styles.mobileDrawer, "sidebar-polished", mobileDrawerOpen && styles.mobileDrawerOpen)} aria-hidden={!mobileDrawerOpen} aria-label="设置导航">
           <SidebarBody styles={styles} payload={payload} groups={filteredGroups} selectedPage={selectedPage} collapsed={false} query={query} setQuery={setQuery} isOpeningLegacy={isOpeningLegacy} openClassic={() => { setMobileDrawerOpen(false); openClassic(); }} navigate={id => { setSelectedId(id); setMobileDrawerOpen(false); }} results={searchResults} resultIndex={resultIndex} setResultIndex={setResultIndex} onOpenResult={hit => { setMobileDrawerOpen(false); openResult(hit); }} instanceId="drawer" />
         </aside>
         </>

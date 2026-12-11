@@ -1,0 +1,878 @@
+﻿[
+    {
+        "name":  "TrayOpenSettingsNew",
+        "value":  "Open settings (beta)"
+    },
+    {
+        "name":  "AppRulesNoActiveActionsText",
+        "value":  "No behavior enabled. This profile will stay saved until you remove it."
+    },
+    {
+        "name":  "PrivacyAnnouncementsText",
+        "value":  "What\u0027s-new announcements"
+    },
+    {
+        "name":  "PrivacyAnnouncementsDesc",
+        "value":  "Receive news, polls and surveys pushed into the What\u0027s new window."
+    },
+    {
+        "name":  "WebSettingsSearchPlaceholder",
+        "value":  "Search settings"
+    },
+    {
+        "name":  "WebSettingsClassicButton",
+        "value":  "Classic settings"
+    },
+    {
+        "name":  "WebSettingsLegacyNoticeTitle",
+        "value":  "This page is coming soon"
+    },
+    {
+        "name":  "WebSettingsLegacyNoticeDescription",
+        "value":  "It remains available in the classic interface during the migration."
+    },
+    {
+        "name":  "WebSettingsOpenClassicPage",
+        "value":  "Open this page"
+    },
+    {
+        "name":  "WebSettingsNoResults",
+        "value":  "No settings match your search."
+    },
+    {
+        "name":  "WebSettingsOpenFailed",
+        "value":  "The classic settings could not be opened. Please try again."
+    },
+    {
+        "name":  "WebSettingsMinimize",
+        "value":  "Minimize"
+    },
+    {
+        "name":  "WebSettingsClose",
+        "value":  "Close"
+    },
+    {
+        "name":  "WebSettingsLoadErrorTitle",
+        "value":  "The new settings could not be loaded"
+    },
+    {
+        "name":  "WebSettingsLoadErrorDescription",
+        "value":  "WebView2 may be unavailable. You can retry or use the classic settings."
+    },
+    {
+        "name":  "WebSettingsRetryButton",
+        "value":  "Retry"
+    },
+    {
+        "name":  "SettingsQuickTrumpetAppsOnlyDesc",
+        "value":  "Only matching app volumes change; devices keep their volume."
+    },
+    {
+        "name":  "WebSettingsSave",
+        "value":  "Save"
+    },
+    {
+        "name":  "WebSettingsRename",
+        "value":  "Rename"
+    },
+    {
+        "name":  "WebSettingsCustomColorsTweakHint",
+        "value":  "The selected preset lands here; tweak any channel to make it yours."
+    },
+    {
+        "name":  "WebSettingsEffectiveRate",
+        "value":  "Effective rate"
+    },
+    {
+        "name":  "WebSettingsEffectiveRateHint",
+        "value":  "Actual rendering rate right now."
+    },
+    {
+        "name":  "WebSettingsQuickTrumpetEmptyHint",
+        "value":  "Capture your current mix as your first preset."
+    },
+    {
+        "name":  "FolderVolumeRulesHeaderDesc",
+        "value":  "Starting volume for apps launched from a folder."
+    },
+    {
+        "name":  "DiagnosticsExportConfirmTitle",
+        "value":  "Export diagnostic report"
+    },
+    {
+        "name":  "DiagnosticsExportConfirmMessage",
+        "value":  "The diagnostic report can include app names, device names, process IDs, Windows audio endpoint IDs, settings state, and recent BetterTrumpet logs.\n\nUser folder paths are replaced with environment variables, but you should still review the files before sharing.\n\nCreate the report now?"
+    },
+    {
+        "name":  "DiagnosticsExportReviewTitle",
+        "value":  "Review diagnostic files"
+    },
+    {
+        "name":  "DiagnosticsExportReviewMessage",
+        "value":  "The diagnostic files are open in Explorer. Review or edit them, then click OK to pack them into a zip.\n\nClick Cancel to leave the files unzipped so you can keep editing them."
+    },
+    {
+        "name":  "DiagnosticsExportStagingKeptMessage",
+        "value":  "The diagnostic files were left unzipped so you can review them:\n\n{0}\n\nThe folder path was copied to the clipboard."
+    },
+    {
+        "name":  "CrashDialogTitle",
+        "value":  "BetterTrumpet"
+    },
+    {
+        "name":  "CrashDialogFatalBody",
+        "value":  "BetterTrumpet ran into a critical error and must close.\n\nThe report was saved to the logs.\n\nDetails: {0}{1}"
+    },
+    {
+        "name":  "CrashDialogNonFatalBody",
+        "value":  "BetterTrumpet ran into a problem.\n\nThe app will try to continue.\n\nDetails: {0}{1}"
+    },
+    {
+        "name":  "CrashDialogDiagnosticPath",
+        "value":  "\n\nA diagnostic report was created and its path was copied to the clipboard:\n{0}"
+    },
+    {
+        "name":  "CrashDialogUnknownError",
+        "value":  "Unknown error"
+    },
+    {
+        "name":  "UpdateTextInstalling",
+        "value":  "Installing update..."
+    },
+    {
+        "name":  "TrayWhatsNewWithBadge",
+        "value":  "What\u0027s new ({0})"
+    },
+    {
+        "name":  "AnnouncementsTitle",
+        "value":  "What\u0027s new"
+    },
+    {
+        "name":  "AnnouncementsLive",
+        "value":  "Live"
+    },
+    {
+        "name":  "AnnouncementsPageDescription",
+        "value":  "News, polls and surveys from the BetterTrumpet team."
+    },
+    {
+        "name":  "AnnouncementsLoading",
+        "value":  "Loading..."
+    },
+    {
+        "name":  "AnnouncementsLoadErrorTitle",
+        "value":  "Couldn\u0027t load announcements"
+    },
+    {
+        "name":  "AnnouncementsLoadErrorDescription",
+        "value":  "Something went wrong while loading the announcements. Please try again."
+    },
+    {
+        "name":  "AnnouncementsRetryButton",
+        "value":  "Retry"
+    },
+    {
+        "name":  "AnnouncementsCloseButton",
+        "value":  "Close"
+    },
+    {
+        "name":  "AnnouncementsVoteButton",
+        "value":  "Vote"
+    },
+    {
+        "name":  "AnnouncementsChangeVote",
+        "value":  "Change"
+    },
+    {
+        "name":  "AnnouncementsLearnMore",
+        "value":  "Learn more"
+    },
+    {
+        "name":  "AnnouncementsVotesFormat",
+        "value":  "{0} votes"
+    },
+    {
+        "name":  "AnnouncementsYouVoted",
+        "value":  "You voted"
+    },
+    {
+        "name":  "AnnouncementsThanks",
+        "value":  "Thanks for voting!"
+    },
+    {
+        "name":  "AnnouncementsEmptyTitle",
+        "value":  "Nothing new right now"
+    },
+    {
+        "name":  "AnnouncementsEmptyBody",
+        "value":  "News, polls and updates will appear here."
+    },
+    {
+        "name":  "AnnouncementsTypeNews",
+        "value":  "News"
+    },
+    {
+        "name":  "AnnouncementsTypePoll",
+        "value":  "Poll"
+    },
+    {
+        "name":  "AnnouncementsTypeSurvey",
+        "value":  "Survey"
+    },
+    {
+        "name":  "AnnouncementsTypeAb",
+        "value":  "A/B"
+    },
+    {
+        "name":  "AnnouncementsTypeText",
+        "value":  "Feedback"
+    },
+    {
+        "name":  "AnnouncementsSubmitButton",
+        "value":  "Send"
+    },
+    {
+        "name":  "AnnouncementsTextPlaceholder",
+        "value":  "Type your answer..."
+    },
+    {
+        "name":  "PresetCategoryAtmosphere",
+        "value":  "Atmosphere"
+    },
+    {
+        "name":  "WebSettingsCategoryEssentials",
+        "value":  "Essentials"
+    },
+    {
+        "name":  "WebSettingsCategoryAudio",
+        "value":  "Audio"
+    },
+    {
+        "name":  "WebSettingsCategoryExperience",
+        "value":  "Experience"
+    },
+    {
+        "name":  "WebSettingsHiddenDevices",
+        "value":  "Hidden devices"
+    },
+    {
+        "name":  "WebSettingsRecordShortcut",
+        "value":  "Record shortcut"
+    },
+    {
+        "name":  "WebSettingsClearShortcut",
+        "value":  "Clear shortcut"
+    },
+    {
+        "name":  "WebSettingsDeviceShortcuts",
+        "value":  "Device shortcuts"
+    },
+    {
+        "name":  "WebSettingsDeviceShortcutDesc",
+        "value":  "Switch to this device"
+    },
+    {
+        "name":  "WebSettingsDeviceShortcutsDesc",
+        "value":  "Switch the default playback device with one shortcut."
+    },
+    {
+        "name":  "WebSettingsDefaultDeviceBadge",
+        "value":  "Default"
+    },
+    {
+        "name":  "WebSettingsRestoreButton",
+        "value":  "Restore"
+    },
+    {
+        "name":  "WebSettingsNavigation",
+        "value":  "Settings"
+    },
+    {
+        "name":  "WebSettingsCollapseSidebar",
+        "value":  "Collapse sidebar"
+    },
+    {
+        "name":  "WebSettingsExpandSidebar",
+        "value":  "Expand sidebar"
+    },
+    {
+        "name":  "WebSettingsCloseNavigation",
+        "value":  "Close navigation"
+    },
+    {
+        "name":  "WebSettingsOpenNavigation",
+        "value":  "Open navigation"
+    },
+    {
+        "name":  "WebSettingsLoading",
+        "value":  "Loading settings"
+    },
+    {
+        "name":  "WebSettingsPressShortcut",
+        "value":  "Press keys · Esc clears"
+    },
+    {
+        "name":  "WebSettingsEcoActive",
+        "value":  "Eco"
+    },
+    {
+        "name":  "WebSettingsProfileSelected",
+        "value":  "Selected"
+    },
+    {
+        "name":  "ShortcutsPageSubtitle",
+        "value":  "Assign global hotkeys to quickly control audio."
+    },
+    {
+        "name":  "WebSettingsEmpty",
+        "value":  "Nothing configured yet."
+    },
+    {
+        "name":  "WebSettingsSeconds",
+        "value":  "seconds"
+    },
+    {
+        "name":  "AutoUpdateCheckboxText",
+        "value":  "Check for updates automatically"
+    },
+    {
+        "name":  "SettingsDeviceChangeNotify",
+        "value":  "Device change"
+    },
+    {
+        "name":  "SettingsDeviceChangeNotifyDesc",
+        "value":  "Toast when the default playback device switches"
+    },
+    {
+        "name":  "SettingsNotifyOnDeviceChange",
+        "value":  "Show a notification when the default device changes"
+    },
+    {
+        "name":  "DefaultDeviceChangedNotificationTitle",
+        "value":  "Playback device"
+    },
+    {
+        "name":  "SettingsFocusLostVolume",
+        "value":  "Focus lost"
+    },
+    {
+        "name":  "SettingsFocusLostVolumeDesc",
+        "value":  "Mute or reduce apps when another window is in front"
+    },
+    {
+        "name":  "SettingsUseFocusLostVolume",
+        "value":  "Lower volume of apps that lose focus"
+    },
+    {
+        "name":  "SettingsFocusLostAttenuate",
+        "value":  "Background volume (0% mutes)"
+    },
+    {
+        "name":  "SettingsFocusLostAttenuateHint",
+        "value":  "Locked and keep-muted rules are left alone. The original volume comes back when the app is focused again."
+    },
+    {
+        "name":  "SettingsFocusLostFade",
+        "value":  "Fade duration"
+    },
+    {
+        "name":  "SettingsFocusLostFadeHint",
+        "value":  "0 ms is immediate. The same duration is used when restoring the original volume."
+    },
+    {
+        "name":  "SettingsFocusLostScope",
+        "value":  "Applications affected"
+    },
+    {
+        "name":  "SettingsFocusLostAllApps",
+        "value":  "All applications"
+    },
+    {
+        "name":  "SettingsFocusLostSelectedApps",
+        "value":  "Only applications selected in App rules"
+    },
+    {
+        "name":  "SettingsFocusLostSelectedHint",
+        "value":  "Use the Focus lost checkbox on an app rule, or the app flyout menu, to select an application."
+    },
+    {
+        "name":  "AppRulesFocusLostColumnText",
+        "value":  "Focus lost"
+    },
+    {
+        "name":  "FocusLostAppButtonText",
+        "value":  "Focus lost behavior"
+    },
+    {
+        "name":  "FocusLostAppMenuText",
+        "value":  "Include this app when focus is lost"
+    },
+    {
+        "name":  "FocusLostAppMenuDisableText",
+        "value":  "Exclude this app when focus is lost"
+    },
+    {
+        "name":  "WebSettingsPresetName",
+        "value":  "Preset name"
+    },
+    {
+        "name":  "WebSettingsThemeName",
+        "value":  "Theme name"
+    },
+    {
+        "name":  "WebSettingsAppearanceDesc",
+        "value":  "Pick a coordinated palette, then fine-tune it below."
+    },
+    {
+        "name":  "WebSettingsDiagnostics",
+        "value":  "Diagnostics"
+    },
+    {
+        "name":  "WebSettingsExportDiagnostics",
+        "value":  "Export diagnostics"
+    },
+    {
+        "name":  "WebSettingsDiagnosticsDesc",
+        "value":  "Create a support bundle (logs and app state) to attach to a bug report. Nothing is sent automatically."
+    },
+    {
+        "name":  "WebSettingsRestoreAllDevices",
+        "value":  "Restore all devices"
+    },
+    {
+        "name":  "WebSettingsShowDeviceSwitchNotification",
+        "value":  "Show a notification when switching devices"
+    },
+    {
+        "name":  "WebSettingsShowDeviceSwitchNotificationDesc",
+        "value":  "Display a toast when a device shortcut switches the default device."
+    },
+    {
+        "name":  "WebSettingsPeakStyleClassic",
+        "value":  "Classic"
+    },
+    {
+        "name":  "WebSettingsPeakStyleDotted",
+        "value":  "Dotted"
+    },
+    {
+        "name":  "WebSettingsPeakStyleBlocks",
+        "value":  "Blocks"
+    },
+    {
+        "name":  "WebSettingsPeakStyleBars",
+        "value":  "Bars"
+    },
+    {
+        "name":  "WebSettingsPeakStyleWave",
+        "value":  "Wave"
+    },
+    {
+        "name":  "WebSettingsSecondsShort",
+        "value":  "s"
+    },
+    {
+        "name":  "WebSettingsHealthMemory",
+        "value":  "Memory"
+    },
+    {
+        "name":  "WebSettingsHealthPeak",
+        "value":  "peak"
+    },
+    {
+        "name":  "WebSettingsHealthUser",
+        "value":  "Window objects (USER)"
+    },
+    {
+        "name":  "WebSettingsHealthGdi",
+        "value":  "Graphics objects (GDI)"
+    },
+    {
+        "name":  "WebSettingsHealthHint",
+        "value":  "Windows resource counters used to spot leaks. Graphics (GDI) and window (USER) objects should stay roughly stable over time; peaks are the highest values since launch."
+    },
+    {
+        "name":  "WebSettingsHealthThreads",
+        "value":  "Threads"
+    },
+    {
+        "name":  "WebSettingsHealthUptime",
+        "value":  "Uptime"
+    },
+    {
+        "name":  "WebSettingsHealthUnavailable",
+        "value":  "Health data unavailable"
+    },
+    {
+        "name":  "WebSettingsShortcutsGlobal",
+        "value":  "Global shortcuts"
+    },
+    {
+        "name":  "WebSettingsUpdatesSection",
+        "value":  "Update checks"
+    },
+    {
+        "name":  "WebSettingsMediaPopupSection",
+        "value":  "Display"
+    },
+    {
+        "name":  "WebSettingsPrivacySection",
+        "value":  "Telemetry and announcements"
+    },
+    {
+        "name":  "WebSettingsPrivacySectionDesc",
+        "value":  "What BetterTrumpet may send, and what it may show you."
+    },
+    {
+        "name":  "WebSettingsPrivacyPageSubtitle",
+        "value":  "Telemetry, announcements and settings backup."
+    },
+    {
+        "name":  "WebSettingsHotkeyFlyoutDesc",
+        "value":  "Show the volume flyout from anywhere."
+    },
+    {
+        "name":  "WebSettingsHotkeyMixerDesc",
+        "value":  "Open the full volume mixer."
+    },
+    {
+        "name":  "WebSettingsHotkeySettingsDesc",
+        "value":  "Open this settings window."
+    },
+    {
+        "name":  "WebSettingsHotkeyVolumeUpDesc",
+        "value":  "Raise the volume of every playback device."
+    },
+    {
+        "name":  "WebSettingsHotkeyVolumeDownDesc",
+        "value":  "Lower the volume of every playback device."
+    },
+    {
+        "name":  "WebSettingsHotkeySwitchDeviceDesc",
+        "value":  "Cycle to the next playback device."
+    },
+    {
+        "name":  "WebSettingsCustomTheme",
+        "value":  "Custom"
+    },
+    {
+        "name":  "WebSettingsConfirmDelete",
+        "value":  "Confirm?"
+    },
+    {
+        "name":  "WebSettingsConfirmClearAll",
+        "value":  "Clear all rules?"
+    },
+    {
+        "name":  "WebSettingsCancel",
+        "value":  "Cancel"
+    },
+    {
+        "name":  "WebSettingsSaved",
+        "value":  "Saved"
+    },
+    {
+        "name":  "WebSettingsApplied",
+        "value":  "Applied"
+    },
+    {
+        "name":  "WebSettingsHexColor",
+        "value":  "Hex color"
+    },
+    {
+        "name":  "WebSettingsPreview",
+        "value":  "Preview"
+    },
+    {
+        "name":  "WebSettingsAppHealth",
+        "value":  "App health"
+    },
+    {
+        "name":  "WebSettingsSearchShortcut",
+        "value":  "Search"
+    },
+    {
+        "name":  "WebSettingsDisabledByEco",
+        "value":  "Overridden by eco mode"
+    },
+    {
+        "name":  "WebSettingsRequiresSmoothAnimation",
+        "value":  "Requires smooth volume animation"
+    },
+    {
+        "name":  "WebSettingsRequiresAutoCheck",
+        "value":  "Requires automatic checks"
+    },
+    {
+        "name":  "QuickTrumpetToastTitleFormat",
+        "value":  "“{0}” applied"
+    },
+    {
+        "name":  "QuickTrumpetSummaryEmpty",
+        "value":  "Empty preset"
+    },
+    {
+        "name":  "QuickTrumpetSummaryNothing",
+        "value":  "Nothing to change"
+    },
+    {
+        "name":  "QuickTrumpetSummaryMissingFormat",
+        "value":  "Not connected: {0}"
+    },
+    {
+        "name":  "QuickTrumpetSummaryDeviceOne",
+        "value":  "1 device"
+    },
+    {
+        "name":  "QuickTrumpetSummaryDevicesFormat",
+        "value":  "{0} devices"
+    },
+    {
+        "name":  "QuickTrumpetSummaryAppOne",
+        "value":  "1 app"
+    },
+    {
+        "name":  "QuickTrumpetSummaryAppsFormat",
+        "value":  "{0} apps"
+    },
+    {
+        "name":  "QuickTrumpetSummaryPlaybackFormat",
+        "value":  "Output → {0}"
+    },
+    {
+        "name":  "QuickTrumpetSummaryPlaybackCommsFormat",
+        "value":  "Calls output → {0}"
+    },
+    {
+        "name":  "QuickTrumpetSummaryRecordingFormat",
+        "value":  "Mic → {0}"
+    },
+    {
+        "name":  "QuickTrumpetSummaryRecordingCommsFormat",
+        "value":  "Calls mic → {0}"
+    },
+    {
+        "name":  "QuickTrumpetRolePlayback",
+        "value":  "Output"
+    },
+    {
+        "name":  "QuickTrumpetRolePlaybackComms",
+        "value":  "Calls output"
+    },
+    {
+        "name":  "QuickTrumpetRoleRecording",
+        "value":  "Microphone"
+    },
+    {
+        "name":  "QuickTrumpetRoleRecordingComms",
+        "value":  "Calls microphone"
+    },
+    {
+        "name":  "SettingsQuickTrumpetNextHotkey",
+        "value":  "Next preset"
+    },
+    {
+        "name":  "SettingsQuickTrumpetPreviousHotkey",
+        "value":  "Previous preset"
+    },
+    {
+        "name":  "WebSettingsHotkeyNextPresetDesc",
+        "value":  "Applies the next QuickTrumpet preset, wrapping around."
+    },
+    {
+        "name":  "WebSettingsHotkeyPreviousPresetDesc",
+        "value":  "Applies the previous QuickTrumpet preset, wrapping around."
+    },
+    {
+        "name":  "WebSettingsQtPresetsDesc",
+        "value":  "A preset can switch your default output and microphone, set device volumes and set app volumes — any mix of the three. Apply it here, with a shortcut or with the bt CLI."
+    },
+    {
+        "name":  "WebSettingsQtNewPreset",
+        "value":  "New preset"
+    },
+    {
+        "name":  "WebSettingsQtNewPresetDesc",
+        "value":  "Saves what is checked below, as it is right now."
+    },
+    {
+        "name":  "WebSettingsQtWhatToSave",
+        "value":  "What this preset saves"
+    },
+    {
+        "name":  "WebSettingsQtNothingSelected",
+        "value":  "Check at least one thing to save."
+    },
+    {
+        "name":  "WebSettingsQtIncludeDefaults",
+        "value":  "Default devices"
+    },
+    {
+        "name":  "WebSettingsQtIncludeDefaultsDesc",
+        "value":  "Switch which output and microphone Windows uses, e.g. speakers + desk mic or headset + headset mic."
+    },
+    {
+        "name":  "WebSettingsQtIncludeDevices",
+        "value":  "Device volumes"
+    },
+    {
+        "name":  "WebSettingsQtIncludeDevicesDesc",
+        "value":  "Volume and mute of the output devices you check."
+    },
+    {
+        "name":  "WebSettingsQtIncludeApps",
+        "value":  "App volumes"
+    },
+    {
+        "name":  "WebSettingsQtIncludeAppsDesc",
+        "value":  "Volume and mute of each app in the mixer."
+    },
+    {
+        "name":  "WebSettingsQtAppsOpenFormat",
+        "value":  "{0} apps open now"
+    },
+    {
+        "name":  "WebSettingsQtDevicesCheckedFormat",
+        "value":  "{0} of {1} checked"
+    },
+    {
+        "name":  "WebSettingsQtChoose",
+        "value":  "Choose"
+    },
+    {
+        "name":  "WebSettingsQtDontChange",
+        "value":  "Don\u0027t change"
+    },
+    {
+        "name":  "WebSettingsQtNotConnected",
+        "value":  "Not connected"
+    },
+    {
+        "name":  "WebSettingsQtNoDevice",
+        "value":  "None available"
+    },
+    {
+        "name":  "WebSettingsQtRouteApps",
+        "value":  "Send apps back to their device"
+    },
+    {
+        "name":  "WebSettingsQtRouteAppsDesc",
+        "value":  "Pins each app to the output it was playing on when saved, so it won\u0027t follow a default-device switch."
+    },
+    {
+        "name":  "WebSettingsQtUpdateFromCurrent",
+        "value":  "Update with current mix"
+    },
+    {
+        "name":  "WebSettingsQtUpdateFromCurrentDesc",
+        "value":  "Re-reads the current volumes and defaults for what this preset holds."
+    },
+    {
+        "name":  "WebSettingsQtUpdateConfirm",
+        "value":  "Overwrite values?"
+    },
+    {
+        "name":  "WebSettingsQtUpdated",
+        "value":  "Updated"
+    },
+    {
+        "name":  "WebSettingsQtAddDevice",
+        "value":  "Add a device"
+    },
+    {
+        "name":  "WebSettingsQtRemoveEntry",
+        "value":  "Remove"
+    },
+    {
+        "name":  "WebSettingsQtMuteEntry",
+        "value":  "Muted"
+    },
+    {
+        "name":  "WebSettingsQtNoDeviceEntries",
+        "value":  "No device volume saved."
+    },
+    {
+        "name":  "WebSettingsQtNoAppEntries",
+        "value":  "No app volume saved."
+    },
+    {
+        "name":  "WebSettingsQtLastApplied",
+        "value":  "Last applied"
+    },
+    {
+        "name":  "WebSettingsQtCycleTitle",
+        "value":  "Cycle through presets"
+    },
+    {
+        "name":  "WebSettingsQtCycleDesc",
+        "value":  "One shortcut steps through your presets in list order and wraps around."
+    },
+    {
+        "name":  "WebSettingsQtNotificationTitle",
+        "value":  "Confirmation"
+    },
+    {
+        "name":  "WebSettingsQtNotificationDuration",
+        "value":  "Notification duration"
+    },
+    {
+        "name":  "WebSettingsQtNotificationDurationDesc",
+        "value":  "How long the confirmation stays on screen."
+    },
+    {
+        "name":  "SettingsTrayIconDeviceType",
+        "value":  "Show the output device type"
+    },
+    {
+        "name":  "SettingsTrayIconDeviceTypeDesc",
+        "value":  "Headphones or monitor icon based on the default output (headsets show as headphones). Speakers keep the regular icon; not available with the original icon."
+    },
+    {
+        "name":  "WebSettingsRequiresModernIcon",
+        "value":  "Turn off the original icon to show the device type."
+    },
+    {
+        "name":  "MediaPopupNoMedia",
+        "value":  "No media playing"
+    },
+    {
+        "name":  "MediaPopupMuteTooltip",
+        "value":  "Mute/unmute"
+    },
+    {
+        "name":  "MediaPopupShuffleTooltip",
+        "value":  "Shuffle"
+    },
+    {
+        "name":  "MediaPopupRepeatTooltip",
+        "value":  "Repeat"
+    },
+    {
+        "name":  "SettingsTickSound",
+        "value":  "Tick sound"
+    },
+    {
+        "name":  "SettingsTickSoundDesc",
+        "value":  "Plays once when you pick it, so you can hear it."
+    },
+    {
+        "name":  "SettingsTickSoundClassic",
+        "value":  "Classic"
+    },
+    {
+        "name":  "SettingsTickSoundCrystal",
+        "value":  "Crystal"
+    },
+    {
+        "name":  "SettingsTickSoundLow",
+        "value":  "Low"
+    },
+    {
+        "name":  "SettingsTickSoundMuffled",
+        "value":  "Muffled"
+    },
+    {
+        "name":  "SettingsTickSoundSharp",
+        "value":  "Sharp"
+    }
+]

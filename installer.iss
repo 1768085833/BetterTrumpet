@@ -1,4 +1,4 @@
-[Setup]
+﻿[Setup]
 AppName=BetterTrumpet
 AppVersion=3.5.1
 AppVerName=BetterTrumpet 3.5.1
@@ -31,6 +31,7 @@ MinVersion=10.0.17134
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
+Name: "chinesesimplified"; MessagesFile: "installer_langs\ChineseSimplified.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -48,6 +49,11 @@ english.OptionsGroup=Options:
 french.OptionsGroup=Options :
 english.LaunchAfterInstall=Launch BetterTrumpet
 french.LaunchAfterInstall=Lancer BetterTrumpet
+chinesesimplified.StartupTask=在 Windows 启动时运行 BetterTrumpet
+chinesesimplified.AddToPathTask=将“bt”命令行工具添加到 PATH（可在任意终端控制音量、设备和预设，例如“bt help”——参见 GitHub 上的 docs/CLI.md）
+chinesesimplified.AddToPathAlreadyTask=已由先前的安装添加到 PATH（“bt”命令行工具）——取消勾选即可移除
+chinesesimplified.OptionsGroup=选项：
+chinesesimplified.LaunchAfterInstall=启动 BetterTrumpet
 
 [Files]
 Source: "Build\Release\BetterTrumpet.exe"; DestDir: "{app}"; Flags: ignoreversion
