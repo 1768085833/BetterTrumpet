@@ -317,7 +317,7 @@ namespace EarTrumpet.UI.Controls
                 CornerRadius = new CornerRadius(4),
                 Background = new SolidColorBrush(Color.FromArgb(40, 255, 255, 255)),
                 Cursor = Cursors.Hand,
-                ToolTip = "Pick color from screen"
+                ToolTip = "从屏幕取色"
             };
             var eyedropperIcon = new TextBlock
             {

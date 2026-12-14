@@ -17,16 +17,6 @@
     <resheader name="version">2.0</resheader>
     <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
     <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
-    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
-    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
-    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
-        <value>[base64 mime encoded serialized .NET Framework object]</value>
-    </data>
-    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
-        <comment>This is a comment</comment>
-    </data>
-                
     There are any number of "resheader" rows that contain simple 
     name/value pairs.
     
@@ -59,46 +49,46 @@
             : using a System.ComponentModel.TypeConverter
             : and then encoded with base64 encoding.
     -->
-  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
-    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
         <xsd:choice maxOccurs="unbounded">
           <xsd:element name="metadata">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
               </xsd:sequence>
-              <xsd:attribute name="name" use="required" type="xsd:string"/>
-              <xsd:attribute name="type" type="xsd:string"/>
-              <xsd:attribute name="mimetype" type="xsd:string"/>
-              <xsd:attribute ref="xml:space"/>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="assembly">
             <xsd:complexType>
-              <xsd:attribute name="alias" type="xsd:string"/>
-              <xsd:attribute name="name" type="xsd:string"/>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="data">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
-                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
               </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
-              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
-              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
-              <xsd:attribute ref="xml:space"/>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
             </xsd:complexType>
           </xsd:element>
           <xsd:element name="resheader">
             <xsd:complexType>
               <xsd:sequence>
-                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
               </xsd:sequence>
-              <xsd:attribute name="name" type="xsd:string" use="required"/>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
             </xsd:complexType>
           </xsd:element>
         </xsd:choice>
@@ -117,7 +107,14 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ContextMenuExitTitle" xml:space="preserve">
+  <!-- Settings - Appearance page -->
+  <!-- Settings - Performance page -->
+  <!-- Settings - General page -->
+  <!-- Settings - Profiles page -->
+  <!-- Settings - About page -->
+  <!-- Settings - Dialogs -->
+  <!-- Onboarding -->
+    <data name="ContextMenuExitTitle" xml:space="preserve">
     <value>退出</value>
   </data>
   <data name="ContextMenuNoDevices" xml:space="preserve">
@@ -125,6 +122,39 @@
   </data>
   <data name="ContextMenuSendFeedback" xml:space="preserve">
     <value>提交反馈</value>
+  </data>
+  <data name="ContextMenuHiddenAppsTitleFormat" xml:space="preserve">
+    <value>已隐藏的应用条目 ({0})</value>
+  </data>
+  <data name="TrayOpenVolumeMixer" xml:space="preserve">
+    <value>打开音量合成器</value>
+  </data>
+  <data name="TrayOpenSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="TrayOpenSettingsNew" xml:space="preserve">
+    <value>打开设置（测试版）</value>
+  </data>
+  <data name="TrayShowOnboarding" xml:space="preserve">
+    <value>显示新手引导</value>
+  </data>
+  <data name="TrayStarProject" xml:space="preserve">
+    <value>在 GitHub 上加星</value>
+  </data>
+  <data name="TrayWindowsAudioTools" xml:space="preserve">
+    <value>Windows 音频工具</value>
+  </data>
+  <data name="ContextMenuRestoreAllHiddenApps" xml:space="preserve">
+    <value>恢复所有已隐藏的应用条目</value>
+  </data>
+  <data name="ContextMenuRestoreHiddenAppsForDeviceFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ContextMenuHiddenDevicesTitleFormat" xml:space="preserve">
+    <value>已隐藏的设备 ({0})</value>
+  </data>
+  <data name="ContextMenuRestoreAllHiddenDevices" xml:space="preserve">
+    <value>显示所有已隐藏的设备</value>
   </data>
   <data name="FullWindowTitleText" xml:space="preserve">
     <value>音量合成器</value>
@@ -166,10 +196,10 @@
     <value>了解更多</value>
   </data>
   <data name="AppOrDeviceFormatAccessibleText" xml:space="preserve">
-    <value>"音量 {Volume}% - {Name}"</value>
+    <value>&quot;音量 {Volume}% - {Name}&quot;</value>
   </data>
   <data name="AppOrDeviceMutedFormatAccessibleText" xml:space="preserve">
-    <value>"已静音 - {Name}"</value>
+    <value>&quot;已静音 - {Name}&quot;</value>
   </data>
   <data name="AppsListAccessibleText" xml:space="preserve">
     <value>应用</value>
@@ -192,6 +222,159 @@
   <data name="MoveButtonAccessibleText" xml:space="preserve">
     <value>指定此应用的播放设备</value>
   </data>
+  <data name="HideAppEntryButtonText" xml:space="preserve">
+    <value>隐藏此应用条目</value>
+  </data>
+  <data name="HardMuteAppButtonText" xml:space="preserve">
+    <value>强制静音此应用</value>
+  </data>
+  <data name="HardMuteAppMenuText" xml:space="preserve">
+    <value>保持静音（重启后仍生效）</value>
+  </data>
+  <data name="HardMuteAppMenuDisableText" xml:space="preserve">
+    <value>取消保持静音</value>
+  </data>
+  <data name="VolumeRuleAppButtonText" xml:space="preserve">
+    <value>记住此应用的音量</value>
+  </data>
+  <data name="VolumeRuleLockButtonText" xml:space="preserve">
+    <value>将音量锁定在当前水平</value>
+  </data>
+  <data name="VolumeRuleUnlockButtonText" xml:space="preserve">
+    <value>解锁此应用的音量</value>
+  </data>
+  <data name="VolumeRuleLaunchButtonText" xml:space="preserve">
+    <value>设置启动音量</value>
+  </data>
+  <data name="VolumeRuleMenuLaunchText" xml:space="preserve">
+    <value>启动时设为</value>
+  </data>
+  <data name="VolumeRuleMenuLockText" xml:space="preserve">
+    <value>锁定为</value>
+  </data>
+  <data name="VolumeRuleMenuNoneText" xml:space="preserve">
+    <value>无音量规则</value>
+  </data>
+  <data name="VolumeRulePercentFormatText" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="VolumeRuleUseCurrentFormatText" xml:space="preserve">
+    <value>当前音量 ({0}%)</value>
+  </data>
+  <data name="AppRulesSettingsPageText" xml:space="preserve">
+    <value>应用规则</value>
+  </data>
+  <data name="AppRulesSettingsPageSubtitle" xml:space="preserve">
+    <value>保持静音或固定音量的应用，重启后仍生效</value>
+  </data>
+  <data name="FolderVolumeRulesHeaderText" xml:space="preserve">
+    <value>文件夹默认值</value>
+  </data>
+  <data name="FolderVolumeRulesAddButtonText" xml:space="preserve">
+    <value>添加文件夹</value>
+  </data>
+  <data name="FolderVolumeRulesEmptyText" xml:space="preserve">
+    <value>暂无自定义文件夹。</value>
+  </data>
+  <data name="FolderVolumeRulesFolderText" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="FolderVolumeRulesBrowseButtonText" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="FolderVolumeRulesRemoveButtonText" xml:space="preserve">
+    <value>移除文件夹规则</value>
+  </data>
+  <data name="FolderVolumeRulesBrowseDialogTitle" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="FolderVolumeRulesVolumeText" xml:space="preserve">
+    <value>起始音量</value>
+  </data>
+  <data name="AppRulesListHeaderText" xml:space="preserve">
+    <value>已保存的规则</value>
+  </data>
+  <data name="AppRulesListHeaderDesc" xml:space="preserve">
+    <value>规则以可执行文件为键，同一应用的每个窗口共享同一条规则。</value>
+  </data>
+  <data name="AppRulesAddHeaderText" xml:space="preserve">
+    <value>添加应用</value>
+  </data>
+  <data name="AppRulesAddRuleButtonText" xml:space="preserve">
+    <value>添加规则</value>
+  </data>
+  <data name="AppRulesAddHeaderDesc" xml:space="preserve">
+    <value>为当前未播放音频的应用创建规则。</value>
+  </data>
+  <data name="AppRulesAddPlaceholderText" xml:space="preserve">
+    <value>可执行文件名，例如 steam.exe</value>
+  </data>
+  <data name="AppRulesAddButtonText" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="AppRulesBrowseButtonText" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="AppRulesBrowseDialogTitle" xml:space="preserve">
+    <value>选择应用</value>
+  </data>
+  <data name="AppRulesBrowseDialogFilter" xml:space="preserve">
+    <value>应用程序 (*.exe)|*.exe</value>
+  </data>
+  <data name="AppRulesClearAllButtonText" xml:space="preserve">
+    <value>全部移除</value>
+  </data>
+  <data name="AppRulesClearAllConfirmTitle" xml:space="preserve">
+    <value>移除所有应用规则</value>
+  </data>
+  <data name="AppRulesClearAllConfirmText" xml:space="preserve">
+    <value>移除所有已保存的应用规则？已静音的应用在取消静音前仍保持静音。</value>
+  </data>
+  <data name="AppRulesEmptyText" xml:space="preserve">
+    <value>暂无规则。在浮出面板中使用音量或静音按钮，或在下方添加。</value>
+  </data>
+  <data name="AppRulesHardMuteColumnText" xml:space="preserve">
+    <value>保持静音</value>
+  </data>
+  <data name="AppRulesVolumeColumnText" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="AppRulesVolumeBehaviorText" xml:space="preserve">
+    <value>音量行为</value>
+  </data>
+  <data name="AppRulesTargetVolumeText" xml:space="preserve">
+    <value>目标音量</value>
+  </data>
+  <data name="AppRulesRemoveButtonText" xml:space="preserve">
+    <value>移除此规则</value>
+  </data>
+  <data name="AppRulesModeNoneText" xml:space="preserve">
+    <value>无音量规则</value>
+  </data>
+  <data name="AppRulesNoActiveActionsText" xml:space="preserve">
+    <value>未启用任何行为。此配置会一直保留，直到你将其删除。</value>
+  </data>
+  <data name="AppRulesModeLaunchText" xml:space="preserve">
+    <value>启动时设置</value>
+  </data>
+  <data name="AppRulesModeLaunchDesc" xml:space="preserve">
+    <value>应用目标音量一次</value>
+  </data>
+  <data name="AppRulesModeLockText" xml:space="preserve">
+    <value>锁定</value>
+  </data>
+  <data name="AppRulesModeLockDesc" xml:space="preserve">
+    <value>保持精确音量水平</value>
+  </data>
+  <data name="AppRulesStatusRunningText" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="AppRulesStatusNotRunningText" xml:space="preserve">
+    <value>未运行</value>
+  </data>
+  <data name="AppRulesSharedExeWarningText" xml:space="preserve">
+    <value>规则以可执行文件名为键，同一应用的多个窗口或标签页会同时受到影响。</value>
+  </data>
   <data name="SettingsOpenEarTrumpetText" xml:space="preserve">
     <value>打开任务栏浮出面板</value>
   </data>
@@ -200,6 +383,24 @@
   </data>
   <data name="MoreCommandsAccessibleText" xml:space="preserve">
     <value>更多命令</value>
+  </data>
+  <data name="RestoreHiddenAppsForDevice" xml:space="preserve">
+    <value>恢复此设备上已隐藏的应用条目</value>
+  </data>
+  <data name="RestoreHiddenAppsForDeviceAll" xml:space="preserve">
+    <value>恢复此设备上的全部</value>
+  </data>
+  <data name="HideDeviceButtonText" xml:space="preserve">
+    <value>隐藏此设备</value>
+  </data>
+  <data name="SetAsDefaultDeviceText" xml:space="preserve">
+    <value>设为默认设备</value>
+  </data>
+  <data name="RestoreHiddenDevices" xml:space="preserve">
+    <value>显示已隐藏的设备</value>
+  </data>
+  <data name="RestoreHiddenDevicesAll" xml:space="preserve">
+    <value>显示所有已隐藏的设备</value>
   </data>
   <data name="MutedText" xml:space="preserve">
     <value>已静音</value>
@@ -292,6 +493,9 @@
   </data>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>隐私政策</value>
+  </data>
+  <data name="PrivacyCheckboxText" xml:space="preserve">
+    <value>发送匿名使用情况上报</value>
   </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>和</value>
@@ -655,204 +859,6 @@
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>浮出面板打开时，使用滚轮调节音量</value>
-  </data>
-  <data name="ContextMenuHiddenAppsTitleFormat" xml:space="preserve">
-    <value>已隐藏的应用条目 ({0})</value>
-  </data>
-  <data name="TrayOpenVolumeMixer" xml:space="preserve">
-    <value>打开音量合成器</value>
-  </data>
-  <data name="TrayOpenSettings" xml:space="preserve">
-    <value>打开设置</value>
-  </data>
-  <data name="TrayShowOnboarding" xml:space="preserve">
-    <value>显示新手引导</value>
-  </data>
-  <data name="TrayStarProject" xml:space="preserve">
-    <value>在 GitHub 上加星</value>
-  </data>
-  <data name="TrayWindowsAudioTools" xml:space="preserve">
-    <value>Windows 音频工具</value>
-  </data>
-  <data name="ContextMenuRestoreAllHiddenApps" xml:space="preserve">
-    <value>恢复所有已隐藏的应用条目</value>
-  </data>
-  <data name="ContextMenuRestoreHiddenAppsForDeviceFormat" xml:space="preserve">
-    <value>{0} ({1})</value>
-  </data>
-  <data name="ContextMenuHiddenDevicesTitleFormat" xml:space="preserve">
-    <value>已隐藏的设备 ({0})</value>
-  </data>
-  <data name="ContextMenuRestoreAllHiddenDevices" xml:space="preserve">
-    <value>显示所有已隐藏的设备</value>
-  </data>
-  <data name="HideAppEntryButtonText" xml:space="preserve">
-    <value>隐藏此应用条目</value>
-  </data>
-  <data name="HardMuteAppButtonText" xml:space="preserve">
-    <value>强制静音此应用</value>
-  </data>
-  <data name="HardMuteAppMenuText" xml:space="preserve">
-    <value>保持静音（重启后仍生效）</value>
-  </data>
-  <data name="HardMuteAppMenuDisableText" xml:space="preserve">
-    <value>取消保持静音</value>
-  </data>
-  <data name="VolumeRuleAppButtonText" xml:space="preserve">
-    <value>记住此应用的音量</value>
-  </data>
-  <data name="VolumeRuleLockButtonText" xml:space="preserve">
-    <value>将音量锁定在当前水平</value>
-  </data>
-  <data name="VolumeRuleUnlockButtonText" xml:space="preserve">
-    <value>解锁此应用的音量</value>
-  </data>
-  <data name="VolumeRuleLaunchButtonText" xml:space="preserve">
-    <value>设置启动音量</value>
-  </data>
-  <data name="VolumeRuleMenuLaunchText" xml:space="preserve">
-    <value>启动时设为</value>
-  </data>
-  <data name="VolumeRuleMenuLockText" xml:space="preserve">
-    <value>锁定为</value>
-  </data>
-  <data name="VolumeRuleMenuNoneText" xml:space="preserve">
-    <value>无音量规则</value>
-  </data>
-  <data name="VolumeRulePercentFormatText" xml:space="preserve">
-    <value>{0}%</value>
-  </data>
-  <data name="VolumeRuleUseCurrentFormatText" xml:space="preserve">
-    <value>当前音量 ({0}%)</value>
-  </data>
-  <data name="AppRulesSettingsPageText" xml:space="preserve">
-    <value>应用规则</value>
-  </data>
-  <data name="AppRulesSettingsPageSubtitle" xml:space="preserve">
-    <value>保持静音或固定音量的应用，重启后仍生效</value>
-  </data>
-  <data name="FolderVolumeRulesHeaderText" xml:space="preserve">
-    <value>文件夹默认值</value>
-  </data>
-  <data name="FolderVolumeRulesAddButtonText" xml:space="preserve">
-    <value>添加文件夹</value>
-  </data>
-  <data name="FolderVolumeRulesEmptyText" xml:space="preserve">
-    <value>暂无自定义文件夹。</value>
-  </data>
-  <data name="FolderVolumeRulesFolderText" xml:space="preserve">
-    <value>文件夹</value>
-  </data>
-  <data name="FolderVolumeRulesBrowseButtonText" xml:space="preserve">
-    <value>选择文件夹</value>
-  </data>
-  <data name="FolderVolumeRulesRemoveButtonText" xml:space="preserve">
-    <value>移除文件夹规则</value>
-  </data>
-  <data name="FolderVolumeRulesBrowseDialogTitle" xml:space="preserve">
-    <value>选择文件夹</value>
-  </data>
-  <data name="FolderVolumeRulesVolumeText" xml:space="preserve">
-    <value>起始音量</value>
-  </data>
-  <data name="AppRulesListHeaderText" xml:space="preserve">
-    <value>已保存的规则</value>
-  </data>
-  <data name="AppRulesListHeaderDesc" xml:space="preserve">
-    <value>规则以可执行文件为键，同一应用的每个窗口共享同一条规则。</value>
-  </data>
-  <data name="AppRulesAddHeaderText" xml:space="preserve">
-    <value>添加应用</value>
-  </data>
-  <data name="AppRulesAddRuleButtonText" xml:space="preserve">
-    <value>添加规则</value>
-  </data>
-  <data name="AppRulesAddHeaderDesc" xml:space="preserve">
-    <value>为当前未播放音频的应用创建规则。</value>
-  </data>
-  <data name="AppRulesAddPlaceholderText" xml:space="preserve">
-    <value>可执行文件名，例如 steam.exe</value>
-  </data>
-  <data name="AppRulesAddButtonText" xml:space="preserve">
-    <value>添加</value>
-  </data>
-  <data name="AppRulesBrowseButtonText" xml:space="preserve">
-    <value>浏览…</value>
-  </data>
-  <data name="AppRulesBrowseDialogTitle" xml:space="preserve">
-    <value>选择应用</value>
-  </data>
-  <data name="AppRulesBrowseDialogFilter" xml:space="preserve">
-    <value>应用程序 (*.exe)|*.exe</value>
-  </data>
-  <data name="AppRulesClearAllButtonText" xml:space="preserve">
-    <value>全部移除</value>
-  </data>
-  <data name="AppRulesClearAllConfirmTitle" xml:space="preserve">
-    <value>移除所有应用规则</value>
-  </data>
-  <data name="AppRulesClearAllConfirmText" xml:space="preserve">
-    <value>移除所有已保存的应用规则？已静音的应用在取消静音前仍保持静音。</value>
-  </data>
-  <data name="AppRulesEmptyText" xml:space="preserve">
-    <value>暂无规则。在浮出面板中使用音量或静音按钮，或在下方添加。</value>
-  </data>
-  <data name="AppRulesHardMuteColumnText" xml:space="preserve">
-    <value>保持静音</value>
-  </data>
-  <data name="AppRulesVolumeColumnText" xml:space="preserve">
-    <value>音量</value>
-  </data>
-  <data name="AppRulesVolumeBehaviorText" xml:space="preserve">
-    <value>音量行为</value>
-  </data>
-  <data name="AppRulesTargetVolumeText" xml:space="preserve">
-    <value>目标音量</value>
-  </data>
-  <data name="AppRulesRemoveButtonText" xml:space="preserve">
-    <value>移除此规则</value>
-  </data>
-  <data name="AppRulesModeNoneText" xml:space="preserve">
-    <value>无音量规则</value>
-  </data>
-  <data name="AppRulesModeLaunchText" xml:space="preserve">
-    <value>启动时设置</value>
-  </data>
-  <data name="AppRulesModeLaunchDesc" xml:space="preserve">
-    <value>应用目标音量一次</value>
-  </data>
-  <data name="AppRulesModeLockText" xml:space="preserve">
-    <value>锁定</value>
-  </data>
-  <data name="AppRulesModeLockDesc" xml:space="preserve">
-    <value>保持精确音量水平</value>
-  </data>
-  <data name="AppRulesStatusRunningText" xml:space="preserve">
-    <value>运行中</value>
-  </data>
-  <data name="AppRulesStatusNotRunningText" xml:space="preserve">
-    <value>未运行</value>
-  </data>
-  <data name="AppRulesSharedExeWarningText" xml:space="preserve">
-    <value>规则以可执行文件名为键，同一应用的多个窗口或标签页会同时受到影响。</value>
-  </data>
-  <data name="RestoreHiddenAppsForDevice" xml:space="preserve">
-    <value>恢复此设备上已隐藏的应用条目</value>
-  </data>
-  <data name="RestoreHiddenAppsForDeviceAll" xml:space="preserve">
-    <value>恢复此设备上的全部</value>
-  </data>
-  <data name="HideDeviceButtonText" xml:space="preserve">
-    <value>隐藏此设备</value>
-  </data>
-  <data name="SetAsDefaultDeviceText" xml:space="preserve">
-    <value>设为默认设备</value>
-  </data>
-  <data name="RestoreHiddenDevices" xml:space="preserve">
-    <value>显示已隐藏的设备</value>
-  </data>
-  <data name="RestoreHiddenDevicesAll" xml:space="preserve">
-    <value>显示所有已隐藏的设备</value>
   </data>
   <data name="CommunitySettingsPageText" xml:space="preserve">
     <value>社区设置</value>
@@ -1250,6 +1256,42 @@
   <data name="SettingsRunAtStartup" xml:space="preserve">
     <value>开机自启动</value>
   </data>
+  <data name="WebSettingsSearchPlaceholder" xml:space="preserve">
+    <value>搜索设置</value>
+  </data>
+  <data name="WebSettingsClassicButton" xml:space="preserve">
+    <value>经典设置</value>
+  </data>
+  <data name="WebSettingsLegacyNoticeTitle" xml:space="preserve">
+    <value>此页面即将推出</value>
+  </data>
+  <data name="WebSettingsLegacyNoticeDescription" xml:space="preserve">
+    <value>在迁移期间，该页面仍可在经典界面中使用。</value>
+  </data>
+  <data name="WebSettingsOpenClassicPage" xml:space="preserve">
+    <value>打开此页面</value>
+  </data>
+  <data name="WebSettingsNoResults" xml:space="preserve">
+    <value>没有与搜索匹配的设置。</value>
+  </data>
+  <data name="WebSettingsOpenFailed" xml:space="preserve">
+    <value>无法打开经典设置，请重试。</value>
+  </data>
+  <data name="WebSettingsMinimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="WebSettingsClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="WebSettingsLoadErrorTitle" xml:space="preserve">
+    <value>无法加载新版设置</value>
+  </data>
+  <data name="WebSettingsLoadErrorDescription" xml:space="preserve">
+    <value>WebView2 可能不可用。你可以重试，或使用经典设置。</value>
+  </data>
+  <data name="WebSettingsRetryButton" xml:space="preserve">
+    <value>重试</value>
+  </data>
   <data name="SettingsHiddenAppsTitle" xml:space="preserve">
     <value>已隐藏的应用条目</value>
   </data>
@@ -1340,6 +1382,30 @@
   <data name="SettingsQuickTrumpetAppsOnly" xml:space="preserve">
     <value>仅应用各应用音量与静音状态</value>
   </data>
+  <data name="SettingsQuickTrumpetAppsOnlyDesc" xml:space="preserve">
+    <value>仅更改匹配应用的音量；设备音量保持不变。</value>
+  </data>
+  <data name="WebSettingsSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="WebSettingsRename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="WebSettingsCustomColorsTweakHint" xml:space="preserve">
+    <value>所选预设会应用到这里；调整任意通道即可打造专属效果。</value>
+  </data>
+  <data name="WebSettingsEffectiveRate" xml:space="preserve">
+    <value>实际刷新率</value>
+  </data>
+  <data name="WebSettingsEffectiveRateHint" xml:space="preserve">
+    <value>当前的实际渲染刷新率。</value>
+  </data>
+  <data name="WebSettingsQuickTrumpetEmptyHint" xml:space="preserve">
+    <value>将当前的混音捕获为你的第一个预设。</value>
+  </data>
+  <data name="FolderVolumeRulesHeaderDesc" xml:space="preserve">
+    <value>从此文件夹启动的应用的初始音量。</value>
+  </data>
   <data name="SettingsAboutSubtitle" xml:space="preserve">
     <value>版本信息、遥测和诊断。</value>
   </data>
@@ -1352,6 +1418,57 @@
 {0}
 
 报告 BetterTrumpet 问题时请附上此 .zip 文件。</value>
+  </data>
+  <data name="DiagnosticsExportConfirmTitle" xml:space="preserve">
+    <value>导出诊断报告</value>
+  </data>
+  <data name="DiagnosticsExportConfirmMessage" xml:space="preserve">
+    <value>诊断报告可能包含应用名称、设备名称、进程 ID、Windows 音频终结点 ID、设置状态以及最近的 BetterTrumpet 日志。
+
+用户文件夹路径会替换为环境变量，但分享前你仍应检查这些文件。
+
+现在创建报告吗？</value>
+  </data>
+  <data name="DiagnosticsExportReviewTitle" xml:space="preserve">
+    <value>检查诊断文件</value>
+  </data>
+  <data name="DiagnosticsExportReviewMessage" xml:space="preserve">
+    <value>诊断文件已在资源管理器中打开。检查或编辑后，点击“确定”将它们打包为 zip。
+
+点击“取消”可将文件保持未打包状态，以便你继续编辑。</value>
+  </data>
+  <data name="DiagnosticsExportStagingKeptMessage" xml:space="preserve">
+    <value>诊断文件已保持未打包状态，以便你查看：
+
+{0}
+
+文件夹路径已复制到剪贴板。</value>
+  </data>
+  <data name="CrashDialogTitle" xml:space="preserve">
+    <value>BetterTrumpet</value>
+  </data>
+  <data name="CrashDialogFatalBody" xml:space="preserve">
+    <value>BetterTrumpet 遇到严重错误，必须关闭。
+
+报告已保存到日志中。
+
+详细信息：{0}{1}</value>
+  </data>
+  <data name="CrashDialogNonFatalBody" xml:space="preserve">
+    <value>BetterTrumpet 遇到问题。
+
+应用将尝试继续运行。
+
+详细信息：{0}{1}</value>
+  </data>
+  <data name="CrashDialogDiagnosticPath" xml:space="preserve">
+    <value>
+
+已创建诊断报告，其路径已复制到剪贴板：
+{0}</value>
+  </data>
+  <data name="CrashDialogUnknownError" xml:space="preserve">
+    <value>未知错误</value>
   </data>
   <data name="DiagnosticsExportFailedTitle" xml:space="preserve">
     <value>诊断导出失败</value>
@@ -1399,6 +1516,9 @@
   </data>
   <data name="SettingsInstallUpdate" xml:space="preserve">
     <value>安装更新</value>
+  </data>
+  <data name="SettingsTelemetryDesc" xml:space="preserve">
+    <value>每次启动时向 bettertrumpet.com 发送一次随机安装 ID、应用版本、Windows 版本和时间。除此之外不发送任何内容。</value>
   </data>
   <data name="SettingsTelemetryEnabled" xml:space="preserve">
     <value>已启用</value>
@@ -1526,6 +1646,21 @@
   <data name="OnboardingPrivacy" xml:space="preserve">
     <value>隐私</value>
   </data>
+  <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
+    <value>选择 BetterTrumpet 是否在每次启动时发送一次匿名上报。</value>
+  </data>
+  <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
+    <value>帮助我们统计活跃安装量</value>
+  </data>
+  <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
+    <value>每次启动会发送随机安装 ID、应用版本和 Windows 版本。不含崩溃数据，不含个人数据。</value>
+  </data>
+  <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
+    <value>关闭使用情况上报？</value>
+  </data>
+  <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
+    <value>该上报只用于统计每个版本的使用人数。你可以在“设置 &gt; 隐私”中重新开启。</value>
+  </data>
   <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
     <value>保持启用</value>
   </data>
@@ -1613,6 +1748,9 @@
   <data name="OnboardingDone" xml:space="preserve">
     <value>完成！</value>
   </data>
+  <data name="UpdateTextInstalling" xml:space="preserve">
+    <value>正在安装更新…</value>
+  </data>
   <data name="UpdateTextDownloading" xml:space="preserve">
     <value>正在下载更新...</value>
   </data>
@@ -1654,6 +1792,9 @@
   </data>
   <data name="PresetCategoryRetro" xml:space="preserve">
     <value>复古</value>
+  </data>
+  <data name="PresetCategoryAtmosphere" xml:space="preserve">
+    <value>氛围</value>
   </data>
   <data name="PresetCategoryDeveloper" xml:space="preserve">
     <value>开发者</value>
@@ -1726,5 +1867,491 @@
   </data>
   <data name="SettingsMoreOptions" xml:space="preserve">
     <value>更多选项</value>
+  </data>
+  <data name="WebSettingsCategoryEssentials" xml:space="preserve">
+    <value>基础</value>
+  </data>
+  <data name="WebSettingsCategoryAudio" xml:space="preserve">
+    <value>音频</value>
+  </data>
+  <data name="WebSettingsCategoryExperience" xml:space="preserve">
+    <value>体验</value>
+  </data>
+  <data name="WebSettingsHiddenDevices" xml:space="preserve">
+    <value>隐藏的设备</value>
+  </data>
+  <data name="WebSettingsRecordShortcut" xml:space="preserve">
+    <value>录制快捷键</value>
+  </data>
+  <data name="WebSettingsClearShortcut" xml:space="preserve">
+    <value>清除快捷键</value>
+  </data>
+  <data name="WebSettingsDeviceShortcuts" xml:space="preserve">
+    <value>设备快捷键</value>
+  </data>
+  <data name="WebSettingsDeviceShortcutDesc" xml:space="preserve">
+    <value>切换到此设备</value>
+  </data>
+  <data name="WebSettingsDeviceShortcutsDesc" xml:space="preserve">
+    <value>用一个快捷键切换默认播放设备。</value>
+  </data>
+  <data name="WebSettingsDefaultDeviceBadge" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="WebSettingsRestoreButton" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="WebSettingsNavigation" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="WebSettingsCollapseSidebar" xml:space="preserve">
+    <value>折叠侧边栏</value>
+  </data>
+  <data name="WebSettingsExpandSidebar" xml:space="preserve">
+    <value>展开侧边栏</value>
+  </data>
+  <data name="WebSettingsCloseNavigation" xml:space="preserve">
+    <value>关闭导航</value>
+  </data>
+  <data name="WebSettingsOpenNavigation" xml:space="preserve">
+    <value>打开导航</value>
+  </data>
+  <data name="WebSettingsLoading" xml:space="preserve">
+    <value>正在加载设置</value>
+  </data>
+  <data name="WebSettingsPressShortcut" xml:space="preserve">
+    <value>按下按键 · Esc 清除</value>
+  </data>
+  <data name="WebSettingsEcoActive" xml:space="preserve">
+    <value>节能</value>
+  </data>
+  <data name="WebSettingsProfileSelected" xml:space="preserve">
+    <value>已选择</value>
+  </data>
+  <data name="ShortcutsPageSubtitle" xml:space="preserve">
+    <value>分配全局热键以快速控制音频。</value>
+  </data>
+  <data name="WebSettingsEmpty" xml:space="preserve">
+    <value>尚未配置任何内容。</value>
+  </data>
+  <data name="WebSettingsSeconds" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="AutoUpdateCheckboxText" xml:space="preserve">
+    <value>自动检查更新</value>
+  </data>
+  <data name="SettingsDeviceChangeNotify" xml:space="preserve">
+    <value>设备切换</value>
+  </data>
+  <data name="SettingsDeviceChangeNotifyDesc" xml:space="preserve">
+    <value>默认播放设备切换时弹出提示</value>
+  </data>
+  <data name="SettingsNotifyOnDeviceChange" xml:space="preserve">
+    <value>默认设备更改时显示通知</value>
+  </data>
+  <data name="DefaultDeviceChangedNotificationTitle" xml:space="preserve">
+    <value>播放设备</value>
+  </data>
+  <data name="SettingsFocusLostVolume" xml:space="preserve">
+    <value>失去焦点</value>
+  </data>
+  <data name="SettingsFocusLostVolumeDesc" xml:space="preserve">
+    <value>当其他窗口位于最前时，将应用静音或降低音量</value>
+  </data>
+  <data name="SettingsUseFocusLostVolume" xml:space="preserve">
+    <value>降低失去焦点应用的音量</value>
+  </data>
+  <data name="SettingsFocusLostAttenuate" xml:space="preserve">
+    <value>后台音量（0% 为静音）</value>
+  </data>
+  <data name="SettingsFocusLostAttenuateHint" xml:space="preserve">
+    <value>锁定和保持静音的规则不受影响。应用重新获得焦点时，将恢复原始音量。</value>
+  </data>
+  <data name="SettingsFocusLostFade" xml:space="preserve">
+    <value>淡入淡出时长</value>
+  </data>
+  <data name="SettingsFocusLostFadeHint" xml:space="preserve">
+    <value>0 毫秒表示立即生效。恢复原始音量时使用相同时长。</value>
+  </data>
+  <data name="SettingsFocusLostScope" xml:space="preserve">
+    <value>受影响的应用</value>
+  </data>
+  <data name="SettingsFocusLostAllApps" xml:space="preserve">
+    <value>所有应用</value>
+  </data>
+  <data name="SettingsFocusLostSelectedApps" xml:space="preserve">
+    <value>仅在“应用规则”中选择的应用</value>
+  </data>
+  <data name="SettingsFocusLostSelectedHint" xml:space="preserve">
+    <value>使用应用规则上的“失去焦点”复选框，或应用弹出菜单，来选择应用。</value>
+  </data>
+  <data name="AppRulesFocusLostColumnText" xml:space="preserve">
+    <value>失去焦点</value>
+  </data>
+  <data name="FocusLostAppButtonText" xml:space="preserve">
+    <value>失去焦点行为</value>
+  </data>
+  <data name="FocusLostAppMenuText" xml:space="preserve">
+    <value>失去焦点时包含此应用</value>
+  </data>
+  <data name="FocusLostAppMenuDisableText" xml:space="preserve">
+    <value>失去焦点时排除此应用</value>
+  </data>
+  <data name="WebSettingsPresetName" xml:space="preserve">
+    <value>预设名称</value>
+  </data>
+  <data name="WebSettingsThemeName" xml:space="preserve">
+    <value>主题名称</value>
+  </data>
+  <data name="WebSettingsAppearanceDesc" xml:space="preserve">
+    <value>选择一个协调的配色方案，然后在下方微调。</value>
+  </data>
+  <data name="WebSettingsDiagnostics" xml:space="preserve">
+    <value>诊断</value>
+  </data>
+  <data name="WebSettingsExportDiagnostics" xml:space="preserve">
+    <value>导出诊断信息</value>
+  </data>
+  <data name="WebSettingsDiagnosticsDesc" xml:space="preserve">
+    <value>创建支持包（日志和应用状态）以附加到缺陷报告。不会自动发送任何内容。</value>
+  </data>
+  <data name="WebSettingsRestoreAllDevices" xml:space="preserve">
+    <value>恢复所有设备</value>
+  </data>
+  <data name="WebSettingsShowDeviceSwitchNotification" xml:space="preserve">
+    <value>切换设备时显示通知</value>
+  </data>
+  <data name="WebSettingsShowDeviceSwitchNotificationDesc" xml:space="preserve">
+    <value>当设备快捷键切换默认设备时显示提示。</value>
+  </data>
+  <data name="WebSettingsPeakStyleClassic" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="WebSettingsPeakStyleDotted" xml:space="preserve">
+    <value>点状</value>
+  </data>
+  <data name="WebSettingsPeakStyleBlocks" xml:space="preserve">
+    <value>方块</value>
+  </data>
+  <data name="WebSettingsPeakStyleBars" xml:space="preserve">
+    <value>条形</value>
+  </data>
+  <data name="WebSettingsPeakStyleWave" xml:space="preserve">
+    <value>波形</value>
+  </data>
+  <data name="WebSettingsSecondsShort" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="WebSettingsHealthMemory" xml:space="preserve">
+    <value>内存</value>
+  </data>
+  <data name="WebSettingsHealthPeak" xml:space="preserve">
+    <value>峰值</value>
+  </data>
+  <data name="WebSettingsHealthUser" xml:space="preserve">
+    <value>窗口对象（USER）</value>
+  </data>
+  <data name="WebSettingsHealthGdi" xml:space="preserve">
+    <value>图形对象（GDI）</value>
+  </data>
+  <data name="WebSettingsHealthHint" xml:space="preserve">
+    <value>用于发现泄漏的 Windows 资源计数器。图形（GDI）和窗口（USER）对象应随时间大致保持稳定；峰值为自启动以来的最高值。</value>
+  </data>
+  <data name="WebSettingsHealthThreads" xml:space="preserve">
+    <value>线程</value>
+  </data>
+  <data name="WebSettingsHealthUptime" xml:space="preserve">
+    <value>运行时间</value>
+  </data>
+  <data name="WebSettingsHealthUnavailable" xml:space="preserve">
+    <value>健康数据不可用</value>
+  </data>
+  <data name="WebSettingsShortcutsGlobal" xml:space="preserve">
+    <value>全局快捷键</value>
+  </data>
+  <data name="WebSettingsUpdatesSection" xml:space="preserve">
+    <value>更新检查</value>
+  </data>
+  <data name="WebSettingsMediaPopupSection" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="WebSettingsPrivacySection" xml:space="preserve">
+    <value>匿名使用情况上报</value>
+  </data>
+  <data name="WebSettingsPrivacySectionDesc" xml:space="preserve">
+    <value>BetterTrumpet 可能发送的内容。</value>
+  </data>
+  <data name="WebSettingsPrivacyPageSubtitle" xml:space="preserve">
+    <value>匿名使用情况上报和设置备份。</value>
+  </data>
+  <data name="WebSettingsHotkeyFlyoutDesc" xml:space="preserve">
+    <value>从任意位置显示音量浮窗。</value>
+  </data>
+  <data name="WebSettingsHotkeyMixerDesc" xml:space="preserve">
+    <value>打开完整的音量混合器。</value>
+  </data>
+  <data name="WebSettingsHotkeySettingsDesc" xml:space="preserve">
+    <value>打开此设置窗口。</value>
+  </data>
+  <data name="WebSettingsHotkeyVolumeUpDesc" xml:space="preserve">
+    <value>提高每个播放设备的音量。</value>
+  </data>
+  <data name="WebSettingsHotkeyVolumeDownDesc" xml:space="preserve">
+    <value>降低每个播放设备的音量。</value>
+  </data>
+  <data name="WebSettingsHotkeySwitchDeviceDesc" xml:space="preserve">
+    <value>切换到下一个播放设备。</value>
+  </data>
+  <data name="WebSettingsCustomTheme" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="WebSettingsConfirmDelete" xml:space="preserve">
+    <value>确认？</value>
+  </data>
+  <data name="WebSettingsConfirmClearAll" xml:space="preserve">
+    <value>清除所有规则？</value>
+  </data>
+  <data name="WebSettingsCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="WebSettingsSaved" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="WebSettingsApplied" xml:space="preserve">
+    <value>已应用</value>
+  </data>
+  <data name="WebSettingsHexColor" xml:space="preserve">
+    <value>十六进制颜色</value>
+  </data>
+  <data name="WebSettingsPreview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="WebSettingsAppHealth" xml:space="preserve">
+    <value>应用健康度</value>
+  </data>
+  <data name="WebSettingsSearchShortcut" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="WebSettingsDisabledByEco" xml:space="preserve">
+    <value>已被节能模式覆盖</value>
+  </data>
+  <data name="WebSettingsRequiresSmoothAnimation" xml:space="preserve">
+    <value>需要平滑音量动画</value>
+  </data>
+  <data name="WebSettingsRequiresAutoCheck" xml:space="preserve">
+    <value>需要自动检查</value>
+  </data>
+  <data name="QuickTrumpetToastTitleFormat" xml:space="preserve">
+    <value>“{0}”已应用</value>
+  </data>
+  <data name="QuickTrumpetSummaryEmpty" xml:space="preserve">
+    <value>空预设</value>
+  </data>
+  <data name="QuickTrumpetSummaryNothing" xml:space="preserve">
+    <value>无需更改</value>
+  </data>
+  <data name="QuickTrumpetSummaryMissingFormat" xml:space="preserve">
+    <value>未连接：{0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryDeviceOne" xml:space="preserve">
+    <value>1 个设备</value>
+  </data>
+  <data name="QuickTrumpetSummaryDevicesFormat" xml:space="preserve">
+    <value>{0} 个设备</value>
+  </data>
+  <data name="QuickTrumpetSummaryAppOne" xml:space="preserve">
+    <value>1 个应用</value>
+  </data>
+  <data name="QuickTrumpetSummaryAppsFormat" xml:space="preserve">
+    <value>{0} 个应用</value>
+  </data>
+  <data name="QuickTrumpetSummaryPlaybackFormat" xml:space="preserve">
+    <value>输出 → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryPlaybackCommsFormat" xml:space="preserve">
+    <value>通话输出 → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryRecordingFormat" xml:space="preserve">
+    <value>麦克风 → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryRecordingCommsFormat" xml:space="preserve">
+    <value>通话麦克风 → {0}</value>
+  </data>
+  <data name="QuickTrumpetRolePlayback" xml:space="preserve">
+    <value>输出</value>
+  </data>
+  <data name="QuickTrumpetRolePlaybackComms" xml:space="preserve">
+    <value>通话输出</value>
+  </data>
+  <data name="QuickTrumpetRoleRecording" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="QuickTrumpetRoleRecordingComms" xml:space="preserve">
+    <value>通话麦克风</value>
+  </data>
+  <data name="SettingsQuickTrumpetNextHotkey" xml:space="preserve">
+    <value>下一个预设</value>
+  </data>
+  <data name="SettingsQuickTrumpetPreviousHotkey" xml:space="preserve">
+    <value>上一个预设</value>
+  </data>
+  <data name="WebSettingsHotkeyNextPresetDesc" xml:space="preserve">
+    <value>应用下一个 QuickTrumpet 预设，并循环回绕。</value>
+  </data>
+  <data name="WebSettingsHotkeyPreviousPresetDesc" xml:space="preserve">
+    <value>应用上一个 QuickTrumpet 预设，并循环回绕。</value>
+  </data>
+  <data name="WebSettingsQtPresetsDesc" xml:space="preserve">
+    <value>预设可以切换默认输出和麦克风、设置设备音量以及设置应用音量——这三者的任意组合。可在此处、通过快捷键或 bt 命令行应用。</value>
+  </data>
+  <data name="WebSettingsQtNewPreset" xml:space="preserve">
+    <value>新建预设</value>
+  </data>
+  <data name="WebSettingsQtNewPresetDesc" xml:space="preserve">
+    <value>按当前状态保存下方勾选的内容。</value>
+  </data>
+  <data name="WebSettingsQtWhatToSave" xml:space="preserve">
+    <value>此预设保存的内容</value>
+  </data>
+  <data name="WebSettingsQtNothingSelected" xml:space="preserve">
+    <value>至少勾选一项要保存的内容。</value>
+  </data>
+  <data name="WebSettingsQtIncludeDefaults" xml:space="preserve">
+    <value>默认设备</value>
+  </data>
+  <data name="WebSettingsQtIncludeDefaultsDesc" xml:space="preserve">
+    <value>切换 Windows 使用的输出和麦克风，例如扬声器 + 桌面麦克风，或耳麦 + 耳机麦克风。</value>
+  </data>
+  <data name="WebSettingsQtIncludeDevices" xml:space="preserve">
+    <value>设备音量</value>
+  </data>
+  <data name="WebSettingsQtIncludeDevicesDesc" xml:space="preserve">
+    <value>所勾选输出设备的音量和静音状态。</value>
+  </data>
+  <data name="WebSettingsQtIncludeApps" xml:space="preserve">
+    <value>应用音量</value>
+  </data>
+  <data name="WebSettingsQtIncludeAppsDesc" xml:space="preserve">
+    <value>混音器中每个应用的音量和静音状态。</value>
+  </data>
+  <data name="WebSettingsQtAppsOpenFormat" xml:space="preserve">
+    <value>当前打开 {0} 个应用</value>
+  </data>
+  <data name="WebSettingsQtDevicesCheckedFormat" xml:space="preserve">
+    <value>已勾选 {0}/{1}</value>
+  </data>
+  <data name="WebSettingsQtChoose" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="WebSettingsQtDontChange" xml:space="preserve">
+    <value>不更改</value>
+  </data>
+  <data name="WebSettingsQtNotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="WebSettingsQtNoDevice" xml:space="preserve">
+    <value>无可用设备</value>
+  </data>
+  <data name="WebSettingsQtRouteApps" xml:space="preserve">
+    <value>将应用发回其设备</value>
+  </data>
+  <data name="WebSettingsQtRouteAppsDesc" xml:space="preserve">
+    <value>将每个应用固定到保存时所使用的输出设备，使其不会跟随默认设备切换。</value>
+  </data>
+  <data name="WebSettingsQtUpdateFromCurrent" xml:space="preserve">
+    <value>用当前混音更新</value>
+  </data>
+  <data name="WebSettingsQtUpdateFromCurrentDesc" xml:space="preserve">
+    <value>重新读取此预设所含项目的当前音量和默认值。</value>
+  </data>
+  <data name="WebSettingsQtUpdateConfirm" xml:space="preserve">
+    <value>覆盖数值？</value>
+  </data>
+  <data name="WebSettingsQtUpdated" xml:space="preserve">
+    <value>已更新</value>
+  </data>
+  <data name="WebSettingsQtAddDevice" xml:space="preserve">
+    <value>添加设备</value>
+  </data>
+  <data name="WebSettingsQtRemoveEntry" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="WebSettingsQtMuteEntry" xml:space="preserve">
+    <value>已静音</value>
+  </data>
+  <data name="WebSettingsQtNoDeviceEntries" xml:space="preserve">
+    <value>未保存任何设备音量。</value>
+  </data>
+  <data name="WebSettingsQtNoAppEntries" xml:space="preserve">
+    <value>未保存任何应用音量。</value>
+  </data>
+  <data name="WebSettingsQtLastApplied" xml:space="preserve">
+    <value>最近应用</value>
+  </data>
+  <data name="WebSettingsQtCycleTitle" xml:space="preserve">
+    <value>循环切换预设</value>
+  </data>
+  <data name="WebSettingsQtCycleDesc" xml:space="preserve">
+    <value>用一个快捷键按列表顺序逐个切换预设，并循环回绕。</value>
+  </data>
+  <data name="WebSettingsQtNotificationTitle" xml:space="preserve">
+    <value>确认提示</value>
+  </data>
+  <data name="WebSettingsQtNotificationDuration" xml:space="preserve">
+    <value>通知时长</value>
+  </data>
+  <data name="WebSettingsQtNotificationDurationDesc" xml:space="preserve">
+    <value>确认提示在屏幕上停留的时长。</value>
+  </data>
+  <data name="SettingsTrayIconDeviceType" xml:space="preserve">
+    <value>显示输出设备类型</value>
+  </data>
+  <data name="SettingsTrayIconDeviceTypeDesc" xml:space="preserve">
+    <value>根据默认输出显示耳机或显示器图标（耳麦显示为耳机）。扬声器保持常规图标；使用原始图标时不可用。</value>
+  </data>
+  <data name="WebSettingsRequiresModernIcon" xml:space="preserve">
+    <value>关闭原始图标以显示设备类型。</value>
+  </data>
+  <data name="MediaPopupNoMedia" xml:space="preserve">
+    <value>没有正在播放的媒体</value>
+  </data>
+  <data name="MediaPopupMuteTooltip" xml:space="preserve">
+    <value>静音/取消静音</value>
+  </data>
+  <data name="MediaPopupShuffleTooltip" xml:space="preserve">
+    <value>随机播放</value>
+  </data>
+  <data name="MediaPopupRepeatTooltip" xml:space="preserve">
+    <value>重复</value>
+  </data>
+  <data name="SettingsTickSound" xml:space="preserve">
+    <value>滴答声</value>
+  </data>
+  <data name="SettingsTickSoundDesc" xml:space="preserve">
+    <value>选择时会播放一次，以便试听。</value>
+  </data>
+  <data name="SettingsTickSoundClassic" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="SettingsTickSoundCrystal" xml:space="preserve">
+    <value>水晶</value>
+  </data>
+  <data name="SettingsTickSoundLow" xml:space="preserve">
+    <value>低沉</value>
+  </data>
+  <data name="SettingsTickSoundMuffled" xml:space="preserve">
+    <value>闷音</value>
+  </data>
+  <data name="SettingsTickSoundSharp" xml:space="preserve">
+    <value>尖锐</value>
+  </data>
+  <data name="WebSettingsLanguage" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="WebSettingsLanguageDesc" xml:space="preserve">
+    <value>在下次启动 BetterTrumpet 时生效。</value>
+  </data>
+  <data name="WebSettingsLanguageSystem" xml:space="preserve">
+    <value>与 Windows 相同</value>
   </data>
 </root>

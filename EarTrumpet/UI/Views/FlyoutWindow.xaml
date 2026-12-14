@@ -181,7 +181,7 @@
                             Margin="0,0,24,0"
                             Panel.ZIndex="5"
                             Command="{Binding TogglePin}"
-                            ToolTipService.ToolTip="Pin window"
+                            ToolTipService.ToolTip="固定窗口"
                             IsTabStop="False"
                             Style="{StaticResource ExpandCollapseButtonStyle}">
                         <TextBlock Text="{Binding PinGlyph}"
