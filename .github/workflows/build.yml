@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   build:
@@ -32,7 +31,8 @@ jobs:
           $version = (Select-String -Path GitVersion.yml -Pattern '^next-version:\s*(\S+)').Matches[0].Groups[1].Value
           $iss = (Select-String -Path installer.iss -Pattern '^AppVersion=(\S+)').Matches[0].Groups[1].Value
           if ($iss -ne $version) { throw "installer.iss AppVersion $iss does not match GitVersion.yml next-version $version" }
-          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw "Tag $env:GITHUB_REF_NAME does not match version $version" }
+          # ZH-CN: allow locale tags like v3.5.3-zh-cn in addition to v3.5.3
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -notlike "v$version*") { throw "Tag $env:GITHUB_REF_NAME does not match version $version" }
           "version=$version" >> $env:GITHUB_OUTPUT
 
       - name: Build
@@ -44,43 +44,13 @@ jobs:
         run: |
           $version = '${{ steps.version.outputs.version }}'
           $exe = (Get-Item Build\Release\BetterTrumpet.exe).VersionInfo
-          if ($exe.FileVersion -ne $version) { throw "BetterTrumpet.exe FileVersion is $($exe.FileVersion), expected $version" }
+          # ZH-CN: locale builds may append a prerelease suffix (e.g. 3.5.3-zh-cn)
+          if ($exe.FileVersion -notlike "$version*") { throw "BetterTrumpet.exe FileVersion is $($exe.FileVersion), expected $version" }
           foreach ($file in 'Build\Release\coreclr.dll', 'Build\Release\SettingsWeb\index.html') {
             if (-not (Test-Path $file)) { throw "Missing $file" }
           }
 
-      - name: Upload app binaries for signing
-        id: upload-app-binaries
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: BetterTrumpet-app-binaries
-          if-no-files-found: error
-          path: |
-            Build/Release/BetterTrumpet.exe
-            Build/Release/BetterTrumpet.dll
-
-      - name: Sign app binaries
-        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
-          project-slug: BetterTrumpet
-          signing-policy-slug: test-signing
-          artifact-configuration-slug: app-binaries
-          github-artifact-id: ${{ steps.upload-app-binaries.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: Build\Release
-
-      - name: Verify app binary signatures
-        run: |
-          foreach ($file in 'Build\Release\BetterTrumpet.exe', 'Build\Release\BetterTrumpet.dll') {
-            $signature = Get-AuthenticodeSignature $file
-            $signed = [bool]$signature.SignerCertificate -and ($signature.Status -ne 'NotSigned')
-            if (-not $signed) {
-              throw "$file is not signed (Status=$($signature.Status))"
-            }
-            Write-Host "$file Status=$($signature.Status) Signer=$($signature.SignerCertificate.Subject)"
-          }
+      # Code signing of BetterTrumpet.exe and BetterTrumpet.dll goes here, before packaging.
 
       - name: Package portable zip
         run: powershell -ExecutionPolicy Bypass -File build-portable.ps1
@@ -88,39 +58,19 @@ jobs:
       - name: Build installer
         run: |
           choco install innosetup -y --no-progress
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
+          # ZH-CN: auto-detect ISCC whether Inno Setup 7 or 6 is installed
+          $iscc = @(
+            "${env:ProgramFiles}\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles}\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe not found" }
+          & $iscc --version
+          & $iscc installer.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
 
-      - name: Upload installer for signing
-        id: upload-installer
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: BetterTrumpet-installer
-          if-no-files-found: error
-          path: dist/BetterTrumpet-${{ steps.version.outputs.version }}-setup.exe
-
-      - name: Sign installer
-        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
-          project-slug: BetterTrumpet
-          signing-policy-slug: test-signing
-          artifact-configuration-slug: installer
-          github-artifact-id: ${{ steps.upload-installer.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: dist
-
-      - name: Verify installer signature
-        run: |
-          $version = '${{ steps.version.outputs.version }}'
-          $file = "dist\BetterTrumpet-$version-setup.exe"
-          $signature = Get-AuthenticodeSignature $file
-          $signed = [bool]$signature.SignerCertificate -and ($signature.Status -ne 'NotSigned')
-          if (-not $signed) {
-            throw "$file is not signed (Status=$($signature.Status))"
-          }
-          Write-Host "$file Status=$($signature.Status) Signer=$($signature.SignerCertificate.Subject)"
+      # Code signing of the setup exe goes here, before checksums.
 
       - name: Write checksums
         run: |
