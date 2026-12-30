@@ -1097,6 +1097,12 @@ namespace EarTrumpet.Properties {
             }
         }
 
+        public static string VolumeRuleForgetButtonText {
+            get {
+                return ResourceManager.GetString("VolumeRuleForgetButtonText", resourceCulture);
+            }
+        }
+
         public static string VolumeRuleMenuLaunchText {
             get {
                 return ResourceManager.GetString("VolumeRuleMenuLaunchText", resourceCulture);
@@ -1334,6 +1340,18 @@ namespace EarTrumpet.Properties {
         public static string AppRulesModeLockDesc {
             get {
                 return ResourceManager.GetString("AppRulesModeLockDesc", resourceCulture);
+            }
+        }
+
+        public static string AppRulesModeRememberText {
+            get {
+                return ResourceManager.GetString("AppRulesModeRememberText", resourceCulture);
+            }
+        }
+
+        public static string AppRulesModeRememberDesc {
+            get {
+                return ResourceManager.GetString("AppRulesModeRememberDesc", resourceCulture);
             }
         }
 

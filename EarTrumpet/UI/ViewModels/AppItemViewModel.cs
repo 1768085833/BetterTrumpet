@@ -2,6 +2,7 @@ using EarTrumpet.DataModel.Audio;
 using EarTrumpet.DataModel.WindowsAudio.Internal;
 using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.Extensions;
+using EarTrumpet.UI.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -105,6 +106,23 @@ namespace EarTrumpet.UI.ViewModels
         ~AppItemViewModel()
         {
             _session.PropertyChanged -= Session_PropertyChanged;
+        }
+
+        // A Remember volume rule learns from the user only. These hooks fire for slider
+        // and mute gestures through our UI, never for rule enforcement or for writes made
+        // by the app or Windows, which is what keeps an app-initiated 100% reset from
+        // poisoning the remembered value.
+        protected override void OnVolumeSetByUser(int volumePercent)
+        {
+            // Our volume setter forces the session to unmuted above zero, so the mute
+            // state that will actually be heard follows the value rather than the stale
+            // session flag (the WASAPI event that updates it arrives later).
+            RememberedVolumeCapture.Record(ExeName, volumePercent, volumePercent <= 0);
+        }
+
+        protected override void OnMuteSetByUser(bool isMuted)
+        {
+            RememberedVolumeCapture.Record(ExeName, Volume, isMuted);
         }
 
         private void Session_PropertyChanged(object sender, PropertyChangedEventArgs e)

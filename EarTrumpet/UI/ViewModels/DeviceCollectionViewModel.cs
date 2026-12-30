@@ -330,7 +330,10 @@ namespace EarTrumpet.UI.ViewModels
                 volumePercent,
                 app.DisplayName,
                 app.IconPath,
-                app.IsDesktopApp);
+                app.IsDesktopApp,
+                // Only a Remember rule stores this; seeding it here means clicking
+                // "remember" on a muted app restores the mute too.
+                rememberedMute: app.IsMuted);
 
             if (mode != AppSettings.VolumeRuleMode.None && app.Parent is DeviceViewModel device)
             {

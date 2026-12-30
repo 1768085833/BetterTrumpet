@@ -381,7 +381,7 @@ const pageLabelKeys: Record<string, string[]> = {
   mouse: ["scrollWheelTitle", "scrollWheelDescription", "useScrollWheelInTray", "useScrollWheelInTrayDescription", "useGlobalMouseWheelHook", "useGlobalMouseWheelHookDescription", "volumeScaleTitle", "volumeScaleDescription", "useLogarithmicVolume", "useVolumeTickSound", "useVolumeTickSoundDescription", "tickSound", "deviceChangeTitle", "deviceChangeDescription", "notifyOnDeviceChange", "focusLostTitle", "focusLostDescription", "useFocusLostVolume", "focusLostAttenuate", "focusLostAttenuateHint", "focusLostFade", "focusLostFadeHint", "focusLostScope", "focusLostAllApps", "focusLostSelectedApps", "focusLostSelectedHint"],
   shortcuts: ["shortcuts", "recordShortcut", "clearShortcut"],
   profiles: ["savedProfiles", "presetsDescription", "whatToSave", "includeDefaults", "includeDefaultsDesc", "includeDevices", "includeDevicesDesc", "includeApps", "includeAppsDesc", "routeApps", "rolePlayback", "roleRecording", "updateFromCurrent", "cycleTitle", "nextPreset", "previousPreset", "confirmation", "notificationDuration", "profileShortcut", "apply", "rename", "export", "import", "delete"],
-  "app-rules": ["appRules", "appRulesDescription", "appPlaceholder", "browse", "addApp", "hardMute", "focusLostRule", "volumeBehavior", "modeNone", "modeLaunch", "modeLock", "targetVolume", "clearAllRules", "folderRules", "folderRulesDescription", "folderRulesEmpty", "addFolder", "changeFolder"],
+  "app-rules": ["appRules", "appRulesDescription", "appPlaceholder", "browse", "addApp", "hardMute", "focusLostRule", "volumeBehavior", "modeNone", "modeLaunch", "modeLock", "modeRemember", "targetVolume", "clearAllRules", "folderRules", "folderRulesDescription", "folderRulesEmpty", "addFolder", "changeFolder"],
   appearance: ["appearance", "appearanceDescription", "dynamicAlbum", "dynamicAlbumDescription", "enableDynamicAlbum", "presets", "customColors", "customColorsTweakHint", "windowOpacity", "peakStyle", "randomize", "reset", "saveTheme", "sliderThumb", "sliderFill", "sliderTrack", "peakColor", "windowColor", "textColor", "accentColor", "deleteTheme"],
   media: ["mediaPopup", "mediaPopupDescription", "enableMediaPopup", "interaction", "hoverDelay", "showWhenPaused", "rememberExpanded"],
   performance: ["ecoMode", "ecoModeDescription", "enableEcoMode", "autoEcoMode", "animations", "smoothAnimation", "animationSpeed", "peakMeter", "refreshRate", "effectiveRate", "effectiveRateHint"],
@@ -435,7 +435,7 @@ const SEARCH_SPECS: SearchSpec[] = [
   { page: "profiles", anchor: "presets", keys: ["savedProfiles", "presetsDescription", "whatToSave", "includeDefaults", "includeDevices", "includeApps", "routeApps", "updateFromCurrent", "apply", "save"], words: "quicktrumpet preset profil sauvegarder appliquer configuration volumes peripherique par defaut sortie micro microphone casque enceintes soundswitch default device output headset speakers mic save apply edit modifier" },
   { page: "profiles", anchor: "presetCycle", keys: ["cycleTitle", "cycleDesc", "nextPreset", "previousPreset"], words: "quicktrumpet raccourci suivant precedent parcourir boucle cycle hotkey next previous preset" },
   { page: "profiles", anchor: "presetNotification", keys: ["qtNotification", "confirmation", "notificationDuration", "notificationDurationDesc"], words: "quicktrumpet notification confirmation duree toast secondes duration seconds" },
-  { page: "app-rules", anchor: "rules", keys: ["appRules", "appRulesDescription", "hardMute", "focusLostRule", "volumeBehavior", "modeLaunch", "modeLock", "targetVolume"], words: "regle application mute sourdine verrouiller lancement lock launch per app regles" },
+  { page: "app-rules", anchor: "rules", keys: ["appRules", "appRulesDescription", "hardMute", "focusLostRule", "volumeBehavior", "modeLaunch", "modeLock", "modeRemember", "targetVolume"], words: "regle application mute sourdine verrouiller lancement lock launch per app regles" },
   { page: "app-rules", anchor: "folders", keys: ["folderRules", "folderRulesDescription", "targetVolume", "addFolder"], words: "dossier folder volume par defaut demarrage dossier" },
   { page: "appearance", anchor: "themes", keys: ["presets", "appearanceDescription"], words: "theme preset couleur palette apparence appearance theme dracula nord spotify" },
   { page: "appearance", anchor: "colors", keys: ["customColors", "customColorsTweakHint", "windowOpacity", "peakStyle", "sliderThumb", "sliderFill", "sliderTrack", "peakColor", "windowColor", "textColor", "accentColor", "randomize", "reset", "saveTheme"], words: "couleur personnalisee opacite transparence slider barre texte glow custom color opacity tweak" },
@@ -611,7 +611,7 @@ function pageSearchText(payload: SettingsPayload, page: SettingsPageDescriptor) 
 // real content is imperceptible.
 function LoadingSkeleton({ styles }: { styles: ReturnType<typeof useStyles> }) {
   return (
-    <div className={styles.skeletonShell} aria-busy="true" aria-label="Loading settings">
+    <div className={styles.skeletonShell} aria-busy="true" aria-label="正在加载设置">
       <div className={styles.skeletonSidebar}>
         <div className={styles.skeletonBlock} style={{ height: 28, width: "70%", borderRadius: 14 }} />
         {Array.from({ length: 7 }).map((_, index) => <div key={index} className={styles.skeletonBlock} style={{ height: 38, borderRadius: 14 }}><div className={styles.skeletonShimmer} /></div>)}
@@ -814,7 +814,7 @@ export function App() {
           </motion.main>
         </div>
         <div className={mergeClasses(styles.drawerBackdrop, mobileDrawerOpen && styles.drawerBackdropOpen)} onClick={() => setMobileDrawerOpen(false)} aria-hidden="true" />
-        <aside className={mergeClasses(styles.mobileDrawer, "sidebar-polished", mobileDrawerOpen && styles.mobileDrawerOpen)} aria-hidden={!mobileDrawerOpen} aria-label="Settings navigation">
+        <aside className={mergeClasses(styles.mobileDrawer, "sidebar-polished", mobileDrawerOpen && styles.mobileDrawerOpen)} aria-hidden={!mobileDrawerOpen} aria-label="设置导航">
           <SidebarBody styles={styles} payload={payload} groups={filteredGroups} selectedPage={selectedPage} collapsed={false} query={query} setQuery={setQuery} isOpeningLegacy={isOpeningLegacy} openClassic={() => { setMobileDrawerOpen(false); openClassic(); }} navigate={id => { setSelectedId(id); setMobileDrawerOpen(false); }} results={searchResults} resultIndex={resultIndex} setResultIndex={setResultIndex} onOpenResult={hit => { setMobileDrawerOpen(false); openResult(hit); }} instanceId="drawer" />
         </aside>
         </>

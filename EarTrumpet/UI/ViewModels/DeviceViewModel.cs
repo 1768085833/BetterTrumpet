@@ -370,6 +370,30 @@ namespace EarTrumpet.UI.ViewModels
             {
                 SetVolumeSilently(app, rule.VolumePercent);
             }
+            else if (rule?.VolumeMode == AppSettings.VolumeRuleMode.Remember)
+            {
+                // A new session on another endpoint, a relaunch after a reboot, or a
+                // collection rebuild all arrive here: give the app back the level and
+                // mute state the user last set.
+                if (isNewSession)
+                {
+                    SetVolumeSilently(app, rule.VolumePercent);
+                    RestoreRememberedMute(app, rule);
+                    RememberRestoreGuard.Arm(app.ProcessId);
+                }
+                else if (RememberRestoreGuard.IsArmed(app.ProcessId))
+                {
+                    // The app or Windows reset the level right after the session appeared
+                    // (the classic device-switch reset). Put the remembered level back
+                    // while the window is open; after it, the user owns the slider.
+                    if (app.Volume != rule.VolumePercent)
+                    {
+                        SetVolumeSilently(app, rule.VolumePercent);
+                    }
+
+                    RestoreRememberedMute(app, rule);
+                }
+            }
             else if ((rule == null || !rule.HasVolumeRule) &&
                      isNewSession &&
                      TryGetFolderDefaultVolume(app, out var folderVolumePercent) &&
@@ -403,6 +427,25 @@ namespace EarTrumpet.UI.ViewModels
             else
             {
                 app.Volume = volumePercent;
+            }
+        }
+
+        // Restore order mirrors the HardMuted handling below: the volume write first, then the
+        // mute, because setting a non-zero volume clears the session's mute on the way through.
+        private static void RestoreRememberedMute(IAppItemViewModel app, AppSettings.AppRuleEntry rule)
+        {
+            if (!rule.RememberIsMuted || app.IsMuted)
+            {
+                return;
+            }
+
+            if (app is AudioSessionViewModel session)
+            {
+                session.SetMuteWithoutUndo(isMuted: true);
+            }
+            else
+            {
+                app.IsMuted = true;
             }
         }
 

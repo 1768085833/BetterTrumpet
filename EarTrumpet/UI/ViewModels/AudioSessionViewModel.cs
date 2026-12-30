@@ -44,6 +44,7 @@ namespace EarTrumpet.UI.ViewModels
                 {
                     App.UndoService.RecordMuteChange(Id, DisplayName, IsDevice, _stream.IsMuted, value);
                     _stream.IsMuted = value;
+                    OnMuteSetByUser(value);
                 }
             }
         }
@@ -64,9 +65,20 @@ namespace EarTrumpet.UI.ViewModels
                 {
                     App.UndoService.RecordVolumeChange(Id, DisplayName, IsDevice, oldVol, value);
                     _stream.Volume = value / 100f;
+                    OnVolumeSetByUser(value);
                 }
             }
         }
+
+        /// <summary>
+        /// Called after the user moved the slider through our UI. Rules that learn from
+        /// the user (Remember) hook this; automatic enforcement writes go through
+        /// SetVolumeWithoutUndo instead, so they never feed back into the rule.
+        /// </summary>
+        protected virtual void OnVolumeSetByUser(int volumePercent) { }
+
+        /// <summary>Called after the user toggled mute through our UI.</summary>
+        protected virtual void OnMuteSetByUser(bool isMuted) { }
 
         /// <summary>
         /// Writes the volume without recording an undo step. For automatic enforcement

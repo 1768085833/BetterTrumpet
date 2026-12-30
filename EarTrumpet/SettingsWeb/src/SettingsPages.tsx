@@ -794,6 +794,7 @@ function RulesPage({ payload, styles, action }: PageProps) {
     if (rule.focusLost) parts.push(t(payload, "focusLostRule", "Focus lost"));
     if (rule.volumeMode === 1) parts.push(`${rule.volumePercent}% · ${t(payload, "modeLaunch", "Set at launch")}`);
     if (rule.volumeMode === 2) parts.push(`${rule.volumePercent}% · ${t(payload, "modeLock", "Lock")}`);
+    if (rule.volumeMode === 3) parts.push(`${t(payload, "modeRemember", "Remember")} ${rule.volumePercent}%`);
     return parts;
   };
   const toggleRule = (key: string) => setOpenRule(current => current === key ? null : key);
@@ -839,6 +840,7 @@ function RulesPage({ payload, styles, action }: PageProps) {
                       <option value={0}>{t(payload, "modeNone", "None")}</option>
                       <option value={1}>{t(payload, "modeLaunch", "Set at launch")}</option>
                       <option value={2}>{t(payload, "modeLock", "Lock")}</option>
+                      <option value={3}>{t(payload, "modeRemember", "Remember")}</option>
                     </select>
                   </div>
                   <Reveal open={rule.volumeMode > 0} className="bt-reveal-rows">

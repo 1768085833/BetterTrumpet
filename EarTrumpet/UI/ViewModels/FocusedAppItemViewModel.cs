@@ -151,6 +151,33 @@ namespace EarTrumpet.UI.ViewModels
                         rulePercent)
                 });
 
+                // Remember is direct like Lock: click it to capture the current slider level,
+                // then keep adjusting freely. It restores that level on every new session
+                // (device switch, reboot), so clicking it again clears the rule.
+                bool isVolumeRemembered = ruleMode == AppSettings.VolumeRuleMode.Remember;
+                Toolbar.Insert(0, new ToolbarItemViewModel
+                {
+                    GlyphFontSize = 16,
+                    DisplayName = isVolumeRemembered
+                        ? Properties.Resources.VolumeRuleForgetButtonText
+                        : Properties.Resources.VolumeRuleAppButtonText,
+                    Glyph = "\uE81C",
+                    IsActive = isVolumeRemembered,
+                    Command = new RelayCommand(() =>
+                    {
+                        if (isVolumeRemembered)
+                        {
+                            parent.ClearAppVolumeRule(app);
+                        }
+                        else
+                        {
+                            parent.SetAppVolumeRule(app, AppSettings.VolumeRuleMode.Remember, app.Volume);
+                        }
+
+                        RequestClose.Invoke();
+                    })
+                });
+
                 bool isVolumeLocked = ruleMode == AppSettings.VolumeRuleMode.Lock;
                 Toolbar.Insert(0, new ToolbarItemViewModel
                 {

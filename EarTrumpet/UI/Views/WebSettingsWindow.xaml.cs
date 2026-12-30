@@ -800,6 +800,7 @@ namespace EarTrumpet.UI.Views
                     ["hardMute"] = R("AppRulesHardMuteColumnText"), ["focusLostRule"] = R("AppRulesFocusLostColumnText"), ["volumeBehavior"] = R("AppRulesVolumeBehaviorText"),
                     ["targetVolume"] = R("AppRulesTargetVolumeText"), ["modeNone"] = R("AppRulesModeNoneText"),
                     ["modeLaunch"] = R("AppRulesModeLaunchText"), ["modeLock"] = R("AppRulesModeLockText"),
+                    ["modeRemember"] = R("AppRulesModeRememberText"),
                     ["clearAllRules"] = R("AppRulesClearAllButtonText"), ["folderRules"] = R("FolderVolumeRulesHeaderText"),
                     ["folderRulesDescription"] = R("FolderVolumeRulesHeaderDesc"),
                     ["addFolder"] = R("FolderVolumeRulesAddButtonText"), ["folderRulesEmpty"] = R("FolderVolumeRulesEmptyText"),
@@ -1245,7 +1246,8 @@ namespace EarTrumpet.UI.Views
             var volume = message.TryGetProperty("volumePercent", out _) ? GetInt32(message, "volumePercent") : existing.VolumePercent;
             App.Settings.SetAppHardMuted(exeName, hardMuted, existing.DisplayName);
             App.Settings.SetAppFocusLost(exeName, focusLost, existing.DisplayName);
-            App.Settings.SetAppVolumeRule(exeName, (AppSettings.VolumeRuleMode)Math.Max(0, Math.Min(2, mode)), Math.Max(0, Math.Min(100, volume)), existing.DisplayName);
+            var modeValue = Enum.IsDefined(typeof(AppSettings.VolumeRuleMode), mode) ? mode : (int)AppSettings.VolumeRuleMode.None;
+            App.Settings.SetAppVolumeRule(exeName, (AppSettings.VolumeRuleMode)modeValue, Math.Max(0, Math.Min(100, volume)), existing.DisplayName);
         }
 
         private void SetHotkey(JsonElement message)

@@ -2844,6 +2844,7 @@
                                                                  <ColumnDefinition Width="*" />
                                                                  <ColumnDefinition Width="*" />
                                                                  <ColumnDefinition Width="*" />
+                                                                 <ColumnDefinition Width="*" />
                                                              </Grid.ColumnDefinitions>
 
                                                              <RadioButton Grid.Column="0"
@@ -2917,6 +2918,34 @@
                                                                                Theme:Brush.Foreground="GrayText"
                                                                                FontSize="9"
                                                                                Text="{x:Static resx:Resources.AppRulesModeLockDesc}"
+                                                                               TextAlignment="Center"
+                                                                               TextTrimming="CharacterEllipsis" />
+                                                                </StackPanel>
+                                                            </RadioButton>
+
+                                                             <RadioButton Grid.Column="3"
+                                                                          Margin="3,0,0,0"
+                                                                          Style="{StaticResource AppRuleModeButtonStyle}"
+                                                                         AutomationProperties.Name="{x:Static resx:Resources.AppRulesModeRememberText}"
+                                                                         GroupName="{Binding ExeName}"
+                                                                         IsChecked="{Binding VolumeModeIndex, Mode=TwoWay, Converter={StaticResource IntToBoolConverter}, ConverterParameter=3}">
+                                                                <StackPanel HorizontalAlignment="Stretch">
+                                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                                        <TextBlock Margin="0,0,6,0"
+                                                                                   VerticalAlignment="Center"
+                                                                                   FontFamily="Segoe MDL2 Assets"
+                                                                                   FontSize="12"
+                                                                                   Text="&#xE81C;" />
+                                                                        <TextBlock VerticalAlignment="Center"
+                                                                                   FontSize="11"
+                                                                                   FontWeight="SemiBold"
+                                                                                   Text="{x:Static resx:Resources.AppRulesModeRememberText}" />
+                                                                    </StackPanel>
+                                                                    <TextBlock Margin="0,4,0,0"
+                                                                               HorizontalAlignment="Stretch"
+                                                                               Theme:Brush.Foreground="GrayText"
+                                                                               FontSize="9"
+                                                                               Text="{x:Static resx:Resources.AppRulesModeRememberDesc}"
                                                                                TextAlignment="Center"
                                                                                TextTrimming="CharacterEllipsis" />
                                                                 </StackPanel>

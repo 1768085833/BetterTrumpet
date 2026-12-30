@@ -1,4 +1,4 @@
-[Setup]
+﻿[Setup]
 AppName=BetterTrumpet
 AppVersion=3.5.3
 AppVerName=BetterTrumpet 3.5.3
@@ -31,6 +31,7 @@ MinVersion=10.0.17134
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
+Name: "chinesesimplified"; MessagesFile: "installer_langs\ChineseSimplified.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -60,6 +61,17 @@ english.PrivacySendPing=Send the anonymous usage ping
 french.PrivacySendPing=Envoyer le ping d'utilisation anonyme
 english.PrivacyAutoCheckUpdates=Check for updates automatically
 french.PrivacyAutoCheckUpdates=Verifier automatiquement les mises a jour
+chinesesimplified.StartupTask=在 Windows 启动时运行 BetterTrumpet
+chinesesimplified.AddToPathTask=将“bt”命令行工具添加到 PATH（可在任意终端控制音量、设备和预设，例如“bt help”——参见 GitHub 上的 docs/CLI.md）
+chinesesimplified.AddToPathAlreadyTask=已由先前的安装添加到 PATH（“bt”命令行工具）——取消勾选即可移除
+chinesesimplified.OptionsGroup=选项：
+chinesesimplified.LaunchAfterInstall=启动 BetterTrumpet
+chinesesimplified.PrivacyTitle=隐私
+chinesesimplified.PrivacySubtitle=BetterTrumpet 通过互联网发送的内容，以及如何关闭。
+chinesesimplified.PrivacySummary=匿名使用情况上报：每次启动 BetterTrumpet 时，会向 bettertrumpet.com（托管于 Cloudflare）发送一个随机安装 ID、应用版本、Windows 版本、时间以及事件名“app_start”。它仅用于统计活跃安装量，不涉及你本人、你的设备或应用。%n%n更新检查：BetterTrumpet 每 6 小时向 GitHub 查询最新版本。只有当你点击“安装”时，才会从 GitHub 下载更新。%n%n除此之外不发送任何内容。你可以稍后在设置中更改这两项选择。
+chinesesimplified.PrivacyPolicyLink=阅读完整的隐私政策
+chinesesimplified.PrivacySendPing=发送匿名使用情况上报
+chinesesimplified.PrivacyAutoCheckUpdates=自动检查更新
 
 [Files]
 Source: "Build\Release\BetterTrumpet.exe"; DestDir: "{app}"; Flags: ignoreversion

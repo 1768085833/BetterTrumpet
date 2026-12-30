@@ -70,6 +70,7 @@ namespace EarTrumpet
         private bool _appRulesLoaded;
         private bool _folderVolumeRulesLoaded;
         private bool _hotkeyPressHandlerRegistered;
+        private System.Windows.Threading.DispatcherTimer _appRulesSaveTimer;
         private DateTime _lastQuickTrumpetHotkeyAt = DateTime.MinValue;
         private string _lastQuickTrumpetHotkey;
         private DateTime _lastQuickTrumpetCycleAt = DateTime.MinValue;
@@ -106,6 +107,13 @@ namespace EarTrumpet
             Launch = 1,
             /// <summary>Hold the volume at the rule value, reverting any change from the app or the OS.</summary>
             Lock = 2,
+            /// <summary>
+            /// Remember the user's last volume and mute state, and restore it when a new
+            /// session appears: an app relaunch, a switch to another output endpoint, or a
+            /// reboot. Unlike Lock the user keeps the slider; unlike Launch it is re-applied
+            /// on every new session instead of only when a new process starts.
+            /// </summary>
+            Remember = 3,
         }
 
         /// <summary>
@@ -127,6 +135,11 @@ namespace EarTrumpet
             public bool FocusLostEnabled { get; set; }
             public VolumeRuleMode VolumeMode { get; set; }
             public int VolumePercent { get; set; }
+            /// <summary>
+            /// Mute state to restore for a Remember rule. Kept beside the volume because
+            /// setting a non-zero volume clears a session's mute, so the two travel together.
+            /// </summary>
+            public bool RememberIsMuted { get; set; }
             public DateTime CreatedAtUtc { get; set; }
 
             // Derived, so they must not be persisted: serializing them bloats every
@@ -844,21 +857,128 @@ namespace EarTrumpet
             int volumePercent,
             string displayName = null,
             string iconPath = null,
-            bool? isDesktopApp = null)
+            bool? isDesktopApp = null,
+            bool? rememberedMute = null)
         {
             var boundedVolume = Math.Max(0, Math.Min(100, volumePercent));
 
             UpdateRule(exeName, displayName, iconPath, isDesktopApp, rule =>
             {
-                if (rule.VolumeMode == mode && (mode == VolumeRuleMode.None || rule.VolumePercent == boundedVolume))
+                var isSameMode = rule.VolumeMode == mode;
+                var isSameVolume = mode == VolumeRuleMode.None || rule.VolumePercent == boundedVolume;
+                // Only Remember carries a mute state; switching modes or re-applying an
+                // unchanged value keeps the stored mute untouched.
+                var isSameMute = mode != VolumeRuleMode.Remember || !rememberedMute.HasValue || rule.RememberIsMuted == rememberedMute.Value;
+                if (isSameMode && isSameVolume && isSameMute)
                 {
                     return false;
                 }
 
                 rule.VolumeMode = mode;
                 rule.VolumePercent = mode == VolumeRuleMode.None ? 0 : boundedVolume;
+                if (mode == VolumeRuleMode.Remember && rememberedMute.HasValue)
+                {
+                    rule.RememberIsMuted = rememberedMute.Value;
+                }
+                else if (mode != VolumeRuleMode.Remember)
+                {
+                    rule.RememberIsMuted = false;
+                }
+
                 return true;
             });
+        }
+
+        /// <summary>
+        /// Remembers the volume and mute the user just set for an app whose volume rule is
+        /// <see cref="VolumeRuleMode.Remember"/>. Returns false when the app has no Remember
+        /// rule, in which case nothing is stored.
+        /// <para>
+        /// The in-memory entry updates immediately so a restore that races the slider cannot
+        /// read a stale level; the JSON write is deferred so dragging a slider does not
+        /// serialize the whole rule list on every tick.
+        /// </para>
+        /// </summary>
+        public bool TryCaptureRememberedVolume(string exeName, int volumePercent, bool isMuted)
+        {
+            var normalizedExeName = NormalizeHiddenKeyValue(exeName);
+            if (string.IsNullOrEmpty(normalizedExeName))
+            {
+                return false;
+            }
+
+            var boundedVolume = Math.Max(0, Math.Min(100, volumePercent));
+            bool changed;
+
+            lock (_appRulesSync)
+            {
+                EnsureAppRulesLoaded();
+                var entry = _appRuleEntries.FirstOrDefault(candidate => candidate.ExeName == normalizedExeName);
+                if (entry == null || entry.VolumeMode != VolumeRuleMode.Remember)
+                {
+                    return false;
+                }
+
+                changed = entry.VolumePercent != boundedVolume || entry.RememberIsMuted != isMuted;
+                entry.VolumePercent = boundedVolume;
+                entry.RememberIsMuted = isMuted;
+            }
+
+            if (changed)
+            {
+                ScheduleAppRulesSave();
+            }
+
+            return true;
+        }
+
+        // Coalesces the writes TryCaptureRememberedVolume would otherwise issue on every
+        // slider tick. Runs on the WPF dispatcher when there is one because the settings
+        // bag is only ever written from the UI thread elsewhere in this class.
+        private void ScheduleAppRulesSave()
+        {
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher == null)
+            {
+                PersistAppRulesUnsafe();
+                AppRulesChanged?.Invoke();
+                return;
+            }
+
+            if (!dispatcher.CheckAccess())
+            {
+                dispatcher.BeginInvoke((Action)ScheduleAppRulesSave);
+                return;
+            }
+
+            if (_appRulesSaveTimer == null)
+            {
+                _appRulesSaveTimer = new System.Windows.Threading.DispatcherTimer(
+                    System.Windows.Threading.DispatcherPriority.Background,
+                    dispatcher)
+                {
+                    Interval = TimeSpan.FromMilliseconds(400),
+                };
+                _appRulesSaveTimer.Tick += OnAppRulesSaveTick;
+            }
+
+            _appRulesSaveTimer.Stop();
+            _appRulesSaveTimer.Start();
+        }
+
+        private void OnAppRulesSaveTick(object sender, EventArgs e)
+        {
+            _appRulesSaveTimer.Stop();
+            PersistAppRulesUnsafe();
+            AppRulesChanged?.Invoke();
+        }
+
+        private void PersistAppRulesUnsafe()
+        {
+            lock (_appRulesSync)
+            {
+                SaveAppRulesUnsafe();
+            }
         }
 
         // Applies a mutation to one app profile, creating it when an enabled behavior
@@ -1091,6 +1211,7 @@ namespace EarTrumpet
                     FocusLostEnabled = entry.FocusLostEnabled,
                     VolumeMode = mode,
                     VolumePercent = percent,
+                    RememberIsMuted = mode == VolumeRuleMode.Remember && entry.RememberIsMuted,
                     CreatedAtUtc = entry.CreatedAtUtc,
                 });
             }
@@ -1113,6 +1234,7 @@ namespace EarTrumpet
                 FocusLostEnabled = entry.FocusLostEnabled,
                 VolumeMode = entry.VolumeMode,
                 VolumePercent = entry.VolumePercent,
+                RememberIsMuted = entry.RememberIsMuted,
                 CreatedAtUtc = entry.CreatedAtUtc,
             };
         }

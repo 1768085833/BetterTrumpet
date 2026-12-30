@@ -249,6 +249,9 @@
   <data name="VolumeRuleLaunchButtonText" xml:space="preserve">
     <value>Set launch volume</value>
   </data>
+  <data name="VolumeRuleForgetButtonText" xml:space="preserve">
+    <value>Stop remembering this app's volume</value>
+  </data>
   <data name="VolumeRuleMenuLaunchText" xml:space="preserve">
     <value>Start at</value>
   </data>
@@ -368,6 +371,12 @@
   </data>
   <data name="AppRulesModeLockDesc" xml:space="preserve">
     <value>Maintain the exact level</value>
+  </data>
+  <data name="AppRulesModeRememberText" xml:space="preserve">
+    <value>Remember</value>
+  </data>
+  <data name="AppRulesModeRememberDesc" xml:space="preserve">
+    <value>Restore the last level</value>
   </data>
   <data name="AppRulesStatusRunningText" xml:space="preserve">
     <value>running</value>
